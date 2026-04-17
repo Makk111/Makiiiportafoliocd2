@@ -1,0 +1,1101 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Guía CSS3 — Cultura Digital 2</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cabinet+Grotesk:wght@400;500;700;800;900&family=Lora:ital,wght@0,400;0,600;1,400&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      /* brand palette — CSS3 guide gets a purple/green/dark theme */
+      --css-blue:   #1572b6;
+      --css-light:  #38bdf8;
+      --purple:     #a855f7;
+      --purple-dim: #7c3aed;
+      --green:      #22c55e;
+      --green-dim:  #16a34a;
+      --amber:      #f59e0b;
+      --red:        #ef4444;
+      --ink:        #0a0f1a;
+      --ink2:       #111827;
+      --ink3:       #1e293b;
+      --text:       #94a3b8;
+      --text-bright:#e2e8f0;
+      --white:      #ffffff;
+      --border:     rgba(255,255,255,0.07);
+      --border2:    rgba(168,85,247,0.2);
+      /* sky accent for nav consistency */
+      --sky-dark:   #0b6e8a;
+      --sky-mid:    #1a9cbf;
+      --sky-pale:   #d0f1fa;
+      --brown:      #805420;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Cabinet Grotesk', sans-serif;
+      background: var(--ink);
+      color: var(--text-bright);
+      display: grid;
+      grid-template-columns: 270px 1fr;
+      grid-template-rows: 52px 1fr auto;
+      grid-template-areas: "topbar topbar" "sidebar main" "footer footer";
+      min-height: 100vh;
+    }
+
+    /* ── TOPBAR ───────────────────────── */
+    .topbar {
+      grid-area: topbar;
+      position: sticky; top: 0; z-index: 300;
+      background: rgba(11,110,138,0.95);
+      backdrop-filter: blur(12px);
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 2rem;
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+    }
+    .back-btn {
+      display: inline-flex; align-items: center; gap: .45rem;
+      padding: .42rem 1.1rem; border-radius: 50px;
+      border: 1.5px solid rgba(255,255,255,0.4);
+      background: rgba(255,255,255,0.1);
+      color: #fff; font-size: .72rem; font-weight: 700;
+      letter-spacing: .08em; text-transform: uppercase;
+      text-decoration: none; transition: background .2s, transform .15s;
+    }
+    .back-btn:hover { background: rgba(255,255,255,0.22); transform: translateX(-3px); }
+    .back-btn svg { width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round; }
+    .topbar-center { font-size:.88rem; font-weight:800; color:var(--sky-pale); letter-spacing:.02em; }
+    .topbar-center span { color:var(--purple); font-style:italic; }
+    .topbar-tag { font-size:.68rem; font-weight:700; letter-spacing:.1em; color:var(--sky-pale); background:rgba(255,255,255,0.12); padding:.28rem .8rem; border-radius:50px; }
+
+    /* ── SIDEBAR ──────────────────────── */
+    .sidebar {
+      grid-area: sidebar;
+      position: sticky; top: 52px;
+      height: calc(100vh - 52px);
+      overflow-y: auto;
+      background: var(--ink2);
+      border-right: 1px solid var(--border);
+      padding: 1.8rem 0 3rem;
+      scrollbar-width: thin;
+      scrollbar-color: rgba(168,85,247,.3) transparent;
+    }
+    .sidebar-logo {
+      display: flex; align-items: center; gap: .8rem;
+      padding: 0 1.4rem 1.4rem;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 1rem;
+    }
+    .css-badge {
+      width: 36px; height: 36px; border-radius: 8px;
+      background: linear-gradient(135deg, #1572b6, #33a9dc);
+      display: flex; align-items: center; justify-content: center;
+      font-size: .65rem; font-weight: 900; color: #fff;
+      font-family: 'JetBrains Mono', monospace; letter-spacing: -.03em;
+    }
+    .sidebar-logo-text { font-size: .75rem; color: var(--text); line-height: 1.4; }
+    .sidebar-logo-text strong { color: var(--text-bright); display: block; font-size: .82rem; }
+
+    .nav-section-label {
+      font-size: .58rem; font-weight: 700; letter-spacing: .25em;
+      text-transform: uppercase; color: rgba(255,255,255,.2);
+      padding: .6rem 1.4rem .3rem;
+    }
+    .nav-link {
+      display: flex; align-items: center; gap: .65rem;
+      padding: .52rem 1.4rem;
+      font-size: .8rem; font-weight: 500;
+      color: rgba(255,255,255,.4);
+      text-decoration: none; border-left: 2px solid transparent;
+      transition: all .18s;
+    }
+    .nav-link:hover { color: var(--text-bright); background: rgba(255,255,255,.03); }
+    .nav-link.active { color: var(--text-bright); border-left-color: var(--purple); background: rgba(168,85,247,.07); }
+    .nav-link .nl-dot { width:7px;height:7px;border-radius:50%;flex-shrink:0; }
+    .nav-link .nl-num { font-size:.6rem;font-weight:700;opacity:.35;min-width:18px;font-family:'JetBrains Mono',monospace; }
+
+    /* progress */
+    .sidebar-progress { padding: 1.4rem 1.4rem 0; margin-top: .8rem; border-top: 1px solid var(--border); }
+    .sp-label { display:flex;justify-content:space-between;font-size:.6rem;color:rgba(255,255,255,.25);letter-spacing:.12em;text-transform:uppercase;margin-bottom:.5rem; }
+    .sp-bar { height:3px;background:rgba(255,255,255,.07);border-radius:2px;overflow:hidden; }
+    .sp-fill { height:100%;background:linear-gradient(90deg,var(--purple),var(--green));border-radius:2px;width:0;transition:width .4s ease; }
+
+    /* ── MAIN ─────────────────────────── */
+    main { grid-area: main; overflow-x: hidden; }
+
+    /* ── HERO ─────────────────────────── */
+    .hero {
+      min-height: 88vh;
+      background: var(--ink);
+      display: flex; flex-direction: column;
+      align-items: flex-start; justify-content: center;
+      padding: 5rem 5rem 4rem;
+      position: relative; overflow: hidden;
+    }
+    /* animated gradient mesh */
+    .hero::before {
+      content:'';position:absolute;inset:0;
+      background:
+        radial-gradient(ellipse 60% 50% at 80% 40%, rgba(168,85,247,.12) 0%, transparent 60%),
+        radial-gradient(ellipse 40% 60% at 20% 80%, rgba(34,197,94,.07) 0%, transparent 50%);
+      pointer-events:none;
+    }
+    /* grid dots */
+    .hero::after {
+      content:'';position:absolute;inset:0;
+      background-image: radial-gradient(rgba(255,255,255,.05) 1px, transparent 1px);
+      background-size: 32px 32px;
+      pointer-events:none;
+    }
+    .hero-inner { position:relative;z-index:1;max-width:700px; }
+    .hero-eyebrow {
+      display:inline-flex;align-items:center;gap:.5rem;
+      font-family:'JetBrains Mono',monospace;
+      font-size:.72rem;color:var(--purple);
+      border:1px solid rgba(168,85,247,.3);
+      border-radius:50px;padding:.35rem 1rem;
+      margin-bottom:1.6rem;
+      animation:fadeUp .6s ease both;
+    }
+    .hero-eyebrow .dot { width:6px;height:6px;border-radius:50%;background:var(--purple);animation:pulse 1.8s infinite; }
+    @keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.35;transform:scale(1.4)}}
+
+    .hero h1 {
+      font-size: clamp(3.5rem, 9vw, 7rem);
+      font-weight: 900; line-height: .95;
+      letter-spacing: -.04em;
+      animation: fadeUp .7s ease both .1s;
+    }
+    .hero h1 .word-css { color: transparent; -webkit-text-stroke: 2px var(--css-blue); }
+    .hero h1 .word-three { color: var(--purple); }
+    .hero h1 .word-guide { color: rgba(255,255,255,.15); font-style: italic; font-family:'Lora',serif; font-size:.55em; letter-spacing:0; }
+
+    .hero-desc {
+      margin-top:1.4rem;max-width:500px;
+      font-size:1rem;color:var(--text);line-height:1.75;font-weight:400;
+      animation:fadeUp .7s ease both .2s;
+    }
+
+    /* stat chips */
+    .hero-chips {
+      display:flex;flex-wrap:wrap;gap:.7rem;margin-top:2.2rem;
+      animation:fadeUp .7s ease both .3s;
+    }
+    .chip {
+      display:inline-flex;align-items:center;gap:.4rem;
+      padding:.45rem 1rem;border-radius:50px;border:1px solid;
+      font-size:.75rem;font-weight:700;
+    }
+    .chip.purple { border-color:rgba(168,85,247,.4);color:var(--purple);background:rgba(168,85,247,.08); }
+    .chip.green  { border-color:rgba(34,197,94,.35); color:var(--green); background:rgba(34,197,94,.07); }
+    .chip.blue   { border-color:rgba(21,114,182,.5); color:#60b8e8;     background:rgba(21,114,182,.08); }
+    .chip.amber  { border-color:rgba(245,158,11,.35);color:var(--amber);background:rgba(245,158,11,.07); }
+
+    /* css property teaser */
+    .hero-teaser {
+      position:absolute;right:4rem;bottom:3rem;
+      font-family:'JetBrains Mono',monospace;
+      font-size:.75rem;line-height:2;
+      background:rgba(255,255,255,.04);
+      border:1px solid var(--border);
+      border-radius:12px;padding:1.2rem 1.6rem;
+      z-index:1;
+      animation:fadeUp .9s ease both .4s;
+    }
+    .ht-comment { color:#546e7a;font-style:italic; }
+    .ht-sel   { color:#f07178; }
+    .ht-prop  { color:#b2ccd6; }
+    .ht-val   { color:#c3e88d; }
+    .ht-colon { color:#89ddff; }
+    .ht-brace { color:rgba(255,255,255,.4); }
+
+    /* ── CONTENT ──────────────────────── */
+    .content { padding: 3.5rem 5rem 6rem; max-width: 960px; }
+
+    /* chapter */
+    .chapter { margin-bottom:4.5rem; scroll-margin-top:68px; }
+
+    .chapter-header {
+      display:flex;align-items:center;gap:1rem;
+      margin-bottom:2rem;padding-bottom:1rem;
+      border-bottom:1px solid var(--border);
+      position:relative;
+    }
+    .chapter-header::after {
+      content:'';position:absolute;bottom:-1px;left:0;
+      height:1px;width:50px;
+    }
+    .ch-num {
+      font-family:'JetBrains Mono',monospace;
+      font-size:.62rem;font-weight:700;
+      padding:.28rem .7rem;border-radius:50px;border:1px solid;
+      flex-shrink:0;
+    }
+    .ch-icon { width:40px;height:40px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:1.2rem;flex-shrink:0; }
+    .ch-title { font-size:1.55rem;font-weight:800;color:var(--white);line-height:1.1; }
+    .ch-sub { font-size:.8rem;color:var(--text);margin-top:.2rem; }
+
+    /* chapter color themes */
+    .c1 .ch-num,.c1 .chapter-header::after { background:rgba(168,85,247,.12);color:var(--purple);border-color:rgba(168,85,247,.3); }
+    .c1 .ch-icon { background:rgba(168,85,247,.1);color:var(--purple); }
+    .c1 .chapter-header::after { background:var(--purple);border:none; }
+
+    .c2 .ch-num,.c2 .chapter-header::after { background:rgba(34,197,94,.1);color:var(--green);border-color:rgba(34,197,94,.3); }
+    .c2 .ch-icon { background:rgba(34,197,94,.08);color:var(--green); }
+    .c2 .chapter-header::after { background:var(--green);border:none; }
+
+    .c3 .ch-num { background:rgba(56,189,248,.1);color:var(--css-light);border-color:rgba(56,189,248,.3); }
+    .c3 .ch-icon { background:rgba(56,189,248,.08);color:var(--css-light); }
+    .c3 .chapter-header::after { background:var(--css-light); border:none; }
+
+    .c4 .ch-num { background:rgba(245,158,11,.1);color:var(--amber);border-color:rgba(245,158,11,.3); }
+    .c4 .ch-icon { background:rgba(245,158,11,.08);color:var(--amber); }
+    .c4 .chapter-header::after { background:var(--amber);border:none; }
+
+    .c5 .ch-num { background:rgba(239,68,68,.1);color:var(--red);border-color:rgba(239,68,68,.3); }
+    .c5 .ch-icon { background:rgba(239,68,68,.08);color:var(--red); }
+    .c5 .chapter-header::after { background:var(--red);border:none; }
+
+    .c6 .ch-num { background:rgba(236,72,153,.1);color:#ec4899;border-color:rgba(236,72,153,.3); }
+    .c6 .ch-icon { background:rgba(236,72,153,.08);color:#ec4899; }
+    .c6 .chapter-header::after { background:#ec4899;border:none; }
+
+    .c7 .ch-num { background:rgba(6,182,212,.1);color:#06b6d4;border-color:rgba(6,182,212,.3); }
+    .c7 .ch-icon { background:rgba(6,182,212,.08);color:#06b6d4; }
+    .c7 .chapter-header::after { background:#06b6d4;border:none; }
+
+    .c8 .ch-num { background:rgba(132,204,22,.1);color:#84cc16;border-color:rgba(132,204,22,.3); }
+    .c8 .ch-icon { background:rgba(132,204,22,.08);color:#84cc16; }
+    .c8 .chapter-header::after { background:#84cc16;border:none; }
+
+    /* prose */
+    .prose p { font-size:.93rem;color:var(--text);line-height:1.85;margin-bottom:1rem;font-family:'Lora',serif;font-weight:400; }
+    .prose strong { color:var(--text-bright);font-family:'Cabinet Grotesk',sans-serif;font-weight:700; }
+    .prose em { color:var(--purple);font-style:italic; }
+    .prose code { font-family:'JetBrains Mono',monospace;font-size:.78em;background:rgba(255,255,255,.07);padding:2px 6px;border-radius:4px;color:#b2ccd6; }
+
+    /* code block */
+    .code-wrap { margin:1.5rem 0;border-radius:12px;overflow:hidden;box-shadow:0 8px 32px rgba(0,0,0,.4);border:1px solid var(--border); }
+    .code-header { background:#161b2e;display:flex;align-items:center;justify-content:space-between;padding:.55rem 1rem; }
+    .code-dots { display:flex;gap:.35rem; }
+    .code-dots span { width:9px;height:9px;border-radius:50%; }
+    .code-dots .d1{background:#ff5f57}.code-dots .d2{background:#febc2e}.code-dots .d3{background:#28c840}
+    .code-file { font-family:'JetBrains Mono',monospace;font-size:.65rem;color:rgba(255,255,255,.3);letter-spacing:.06em; }
+    .code-copy { font-size:.62rem;color:rgba(255,255,255,.3);background:rgba(255,255,255,.06);border:none;border-radius:4px;padding:.25rem .6rem;cursor:pointer;font-family:'Cabinet Grotesk',sans-serif;transition:all .2s; }
+    .code-copy:hover { color:#fff;background:rgba(255,255,255,.12); }
+    .code-body { background:#0d1117;padding:1.2rem 1.4rem;font-family:'JetBrains Mono',monospace;font-size:.76rem;line-height:1.75;overflow-x:auto;white-space:pre;counter-reset:line; }
+    .cl { display:flex; }
+    .cl::before { content:counter(line);counter-increment:line;color:rgba(255,255,255,.12);min-width:30px;user-select:none;flex-shrink:0;font-size:.68rem;padding-top:.02em; }
+    .clc { flex:1; }
+    /* syntax */
+    .kw{color:#c792ea}.fn{color:#82aaff}.st{color:#c3e88d}.cm{color:#546e7a;font-style:italic}
+    .nm{color:#f78c6c}.tg{color:#f07178}.at{color:#ffcb6b}.vl{color:#c3e88d}
+    .ty{color:#ffcb6b}.op{color:#89ddff}.pl{color:#eeffff}.prop{color:#b2ccd6}.sel{color:#f07178}
+
+    /* live preview */
+    .preview { margin:1.5rem 0;border-radius:12px;overflow:hidden;border:1px solid var(--border); }
+    .preview-bar { background:var(--ink3);border-bottom:1px solid var(--border);padding:.5rem 1rem;display:flex;align-items:center;gap:.6rem;font-size:.7rem;color:var(--text);font-weight:600;letter-spacing:.05em; }
+    .preview-bar .pdot { width:7px;height:7px;border-radius:50%;background:var(--green); }
+    .preview-body { background:#fff;padding:1.8rem 2rem; }
+    .preview-body.dark { background:#1a1f2e;padding:1.8rem 2rem; }
+
+    /* callout */
+    .callout { border-radius:10px;padding:1rem 1.3rem;margin:1.5rem 0;display:flex;gap:.9rem;align-items:flex-start;font-size:.86rem;line-height:1.7;font-family:'Lora',serif; }
+    .callout-icon { font-size:1.15rem;flex-shrink:0;margin-top:.1rem; }
+    .callout.info  { background:rgba(56,189,248,.07);border-left:3px solid var(--css-light);color:#bae6fd; }
+    .callout.tip   { background:rgba(34,197,94,.07); border-left:3px solid var(--green);    color:#bbf7d0; }
+    .callout.warn  { background:rgba(245,158,11,.07);border-left:3px solid var(--amber);    color:#fde68a; }
+    .callout.purple{ background:rgba(168,85,247,.07);border-left:3px solid var(--purple);   color:#e9d5ff; }
+    .callout strong { font-family:'Cabinet Grotesk',sans-serif;font-weight:700; }
+
+    /* property cards */
+    .prop-grid { display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:.8rem;margin:1.5rem 0; }
+    .prop-card {
+      background:var(--ink3);border:1px solid var(--border);
+      border-radius:10px;padding:.9rem 1.1rem;
+      transition:border-color .2s,transform .2s;
+    }
+    .prop-card:hover { border-color:rgba(168,85,247,.35);transform:translateY(-2px); }
+    .prop-card .pc-prop { font-family:'JetBrains Mono',monospace;font-size:.72rem;color:var(--purple);font-weight:500;margin-bottom:.3rem; }
+    .prop-card .pc-val  { font-size:.75rem;color:var(--green);font-family:'JetBrains Mono',monospace;margin-bottom:.4rem; }
+    .prop-card .pc-desc { font-size:.75rem;color:var(--text);line-height:1.5; }
+
+    /* box model diagram */
+    .box-model {
+      margin:1.5rem 0;
+      display:flex;align-items:center;justify-content:center;
+      padding:2rem;background:var(--ink3);border-radius:12px;
+      border:1px solid var(--border);
+    }
+    .bm-outer {
+      background:rgba(34,197,94,.08);
+      border:2px dashed rgba(34,197,94,.4);
+      border-radius:8px;padding:20px;position:relative;min-width:340px;
+    }
+    .bm-border {
+      background:rgba(245,158,11,.08);
+      border:2px dashed rgba(245,158,11,.4);
+      border-radius:6px;padding:18px;position:relative;
+    }
+    .bm-padding {
+      background:rgba(56,189,248,.07);
+      border:2px dashed rgba(56,189,248,.35);
+      border-radius:4px;padding:18px;position:relative;
+    }
+    .bm-content {
+      background:rgba(168,85,247,.12);
+      border:2px solid rgba(168,85,247,.5);
+      border-radius:3px;padding:14px 20px;
+      text-align:center;
+      font-family:'JetBrains Mono',monospace;
+      font-size:.8rem;color:var(--purple);font-weight:700;
+    }
+    .bm-label {
+      position:absolute;top:4px;left:8px;
+      font-size:.6rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;
+      font-family:'Cabinet Grotesk',sans-serif;
+    }
+    .bm-outer .bm-label  { color:rgba(34,197,94,.7); }
+    .bm-border .bm-label { color:rgba(245,158,11,.7); }
+    .bm-padding .bm-label{ color:rgba(56,189,248,.6); }
+
+    /* specificity diagram */
+    .spec-diagram { display:flex;align-items:stretch;gap:.5rem;margin:1.5rem 0;flex-wrap:wrap; }
+    .spec-col { flex:1;min-width:120px;background:var(--ink3);border:1px solid var(--border);border-radius:10px;padding:1rem;text-align:center; }
+    .spec-col .sc-val { font-family:'JetBrains Mono',monospace;font-size:2rem;font-weight:700;line-height:1; }
+    .spec-col .sc-type { font-size:.65rem;font-weight:700;letter-spacing:.15em;text-transform:uppercase;margin:.4rem 0 .6rem; }
+    .spec-col .sc-ex { font-family:'JetBrains Mono',monospace;font-size:.7rem;color:var(--text);line-height:1.6; }
+    .spec-col.a { border-top:3px solid var(--red); }
+    .spec-col.a .sc-val,.spec-col.a .sc-type { color:var(--red); }
+    .spec-col.b { border-top:3px solid var(--purple); }
+    .spec-col.b .sc-val,.spec-col.b .sc-type { color:var(--purple); }
+    .spec-col.c { border-top:3px solid var(--css-light); }
+    .spec-col.c .sc-val,.spec-col.c .sc-type { color:var(--css-light); }
+    .spec-col.d { border-top:3px solid var(--green); }
+    .spec-col.d .sc-val,.spec-col.d .sc-type { color:var(--green); }
+
+    /* color swatches */
+    .swatch-row { display:flex;flex-wrap:wrap;gap:.5rem;margin:1.2rem 0; }
+    .swatch { width:80px;border-radius:8px;overflow:hidden;box-shadow:0 2px 8px rgba(0,0,0,.3); }
+    .swatch-color { height:48px; }
+    .swatch-label { background:var(--ink3);font-size:.6rem;text-align:center;padding:.25rem .3rem;color:var(--text);font-family:'JetBrains Mono',monospace; }
+
+    /* flex / grid demos */
+    .flex-demo { display:flex;gap:8px;padding:1rem;background:#1a1f2e;border-radius:8px; }
+    .fd-box { flex:1;height:50px;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:.72rem;font-weight:700;font-family:'JetBrains Mono',monospace;color:#fff; }
+    .grid-demo { display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:1rem;background:#1a1f2e;border-radius:8px; }
+    .gd-box { height:50px;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:.72rem;font-weight:700;font-family:'JetBrains Mono',monospace;color:#fff; }
+
+    /* animation demo */
+    .anim-demo { display:flex;gap:1.5rem;flex-wrap:wrap;padding:1.5rem;background:#1a1f2e;border-radius:8px;align-items:center;justify-content:center; }
+    .anim-box { width:60px;height:60px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:.65rem;font-weight:700;color:#fff;font-family:'JetBrains Mono',monospace;text-align:center;cursor:pointer; }
+    .anim-pulse { background:var(--purple);animation:demoPulse 1.5s infinite; }
+    .anim-spin  { background:var(--css-light);animation:demoSpin 2s linear infinite; }
+    .anim-bounce{ background:var(--green);animation:demoBounce 1s ease infinite; }
+    .anim-fade  { background:var(--amber);animation:demoFade 2s ease infinite; }
+    .anim-slide { background:#ec4899;animation:demoSlide 2s ease infinite; }
+    @keyframes demoPulse  { 0%,100%{transform:scale(1)}50%{transform:scale(1.18)} }
+    @keyframes demoSpin   { from{transform:rotate(0deg)}to{transform:rotate(360deg)} }
+    @keyframes demoBounce { 0%,100%{transform:translateY(0)}50%{transform:translateY(-16px)} }
+    @keyframes demoFade   { 0%,100%{opacity:1}50%{opacity:.2} }
+    @keyframes demoSlide  { 0%,100%{transform:translateX(0)}50%{transform:translateX(20px)} }
+
+    /* transition demo */
+    .trans-demo { display:flex;gap:1rem;flex-wrap:wrap;padding:1.5rem;background:#1a1f2e;border-radius:8px;align-items:center; }
+    .td-btn {
+      padding:.55rem 1.2rem;border-radius:8px;font-size:.8rem;font-weight:700;
+      font-family:'Cabinet Grotesk',sans-serif;cursor:pointer;border:none;color:#fff;
+    }
+    .td-btn.t1 { background:var(--purple);transition:background .3s,transform .3s; }
+    .td-btn.t1:hover { background:#9333ea;transform:scale(1.06); }
+    .td-btn.t2 { background:var(--ink3);border:1.5px solid var(--green);color:var(--green);transition:all .3s; }
+    .td-btn.t2:hover { background:var(--green);color:#fff; }
+    .td-btn.t3 { background:var(--css-blue);transition:box-shadow .4s,transform .3s; }
+    .td-btn.t3:hover { box-shadow:0 0 20px rgba(21,114,182,.7);transform:translateY(-3px); }
+
+    /* variables demo */
+    .vars-demo { background:var(--ink3);border-radius:10px;padding:1.4rem;margin:1.2rem 0;border:1px solid var(--border); }
+    .vars-demo .vd-title { font-size:.65rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--text);margin-bottom:1rem; }
+    .vars-demo .vd-row { display:flex;align-items:center;gap:1rem;margin-bottom:.6rem;font-family:'JetBrains Mono',monospace;font-size:.78rem; }
+    .vd-swatch { width:24px;height:24px;border-radius:5px;flex-shrink:0; }
+    .vd-name { color:var(--purple); }
+    .vd-val  { color:var(--green); }
+
+    /* responsive table */
+    .ref-table { width:100%;border-collapse:collapse;margin:1.2rem 0;font-size:.83rem; }
+    .ref-table th { background:var(--ink3);color:rgba(255,255,255,.5);font-family:'JetBrains Mono',monospace;font-size:.65rem;letter-spacing:.15em;text-transform:uppercase;padding:.75rem 1rem;text-align:left;border-bottom:1px solid var(--border); }
+    .ref-table td { padding:.75rem 1rem;border-bottom:1px solid rgba(255,255,255,.04);color:var(--text);vertical-align:top; }
+    .ref-table tr:hover td { background:rgba(255,255,255,.02); }
+    .ref-table .rt-prop { font-family:'JetBrains Mono',monospace;color:var(--prop);font-size:.78rem; }
+    .ref-table .rt-val  { font-family:'JetBrains Mono',monospace;color:var(--green);font-size:.75rem; }
+    .badge-tag { display:inline-block;font-size:.58rem;font-weight:700;padding:.15rem .5rem;border-radius:4px;text-transform:uppercase;letter-spacing:.07em;margin-left:.3rem; }
+    .badge-new { background:rgba(34,197,94,.15);color:var(--green); }
+    .badge-imp { background:rgba(245,158,11,.15);color:var(--amber); }
+
+    /* ── FOOTER ───────────────────────── */
+    footer {
+      grid-area:footer;
+      background:linear-gradient(135deg,var(--sky-dark),#062f3d);
+      color:var(--sky-pale);text-align:center;
+      padding:2.2rem 1.5rem;font-size:.8rem;line-height:2;
+    }
+    footer strong { color:#fff; }
+    footer .sep { display:inline-block;margin:0 .6rem;opacity:.4; }
+
+    /* animations */
+    @keyframes fadeUp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+
+    /* responsive */
+    @media(max-width:900px){
+      body { grid-template-columns:1fr;grid-template-areas:"topbar" "main" "footer"; }
+      .sidebar { display:none; }
+      .hero { padding:3rem 1.5rem 2.5rem; }
+      .hero-teaser { display:none; }
+      .content { padding:2rem 1.5rem 4rem; }
+      .spec-diagram { flex-direction:column; }
+      .hero h1 { font-size:3rem; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ░░ TOPBAR ░░ -->
+<nav class="topbar">
+  <a class="back-btn" href="portafolio.html" onclick="history.back();return false;">
+    <svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg>
+    Volver atrás
+  </a>
+  <span class="topbar-center">Guía <span>CSS3</span></span>
+  <span class="topbar-tag">Tarea 04</span>
+</nav>
+
+<!-- ░░ SIDEBAR ░░ -->
+<aside class="sidebar">
+  <div class="sidebar-logo">
+    <div class="css-badge">CSS3</div>
+    <div class="sidebar-logo-text">
+      <strong>Guía de Aprendizaje</strong>
+      Cultura Digital 2
+    </div>
+  </div>
+
+  <div class="nav-section-label">Capítulos</div>
+  <a class="nav-link active" href="#ch1"><span class="nl-dot" style="background:#a855f7"></span><span class="nl-num">01</span>¿Qué es CSS3?</a>
+  <a class="nav-link" href="#ch2"><span class="nl-dot" style="background:#22c55e"></span><span class="nl-num">02</span>Sintaxis y selectores</a>
+  <a class="nav-link" href="#ch3"><span class="nl-dot" style="background:#38bdf8"></span><span class="nl-num">03</span>Modelo de caja</a>
+  <a class="nav-link" href="#ch4"><span class="nl-dot" style="background:#f59e0b"></span><span class="nl-num">04</span>Colores y tipografía</a>
+  <a class="nav-link" href="#ch5"><span class="nl-dot" style="background:#ef4444"></span><span class="nl-num">05</span>Flexbox</a>
+  <a class="nav-link" href="#ch6"><span class="nl-dot" style="background:#ec4899"></span><span class="nl-num">06</span>CSS Grid</a>
+  <a class="nav-link" href="#ch7"><span class="nl-dot" style="background:#06b6d4"></span><span class="nl-num">07</span>Transiciones &amp; Animaciones</a>
+  <a class="nav-link" href="#ch8"><span class="nl-dot" style="background:#84cc16"></span><span class="nl-num">08</span>Variables &amp; Responsive</a>
+
+  <div class="sidebar-progress">
+    <div class="sp-label"><span>Progreso</span><span id="pct">0%</span></div>
+    <div class="sp-bar"><div class="sp-fill" id="prog"></div></div>
+  </div>
+</aside>
+
+<!-- ░░ MAIN ░░ -->
+<main>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-inner">
+      <div class="hero-eyebrow"><span class="dot"></span>Guía completa · Cultura Digital 2</div>
+      <h1>
+        <span class="word-css">CSS</span><br/>
+        <span class="word-three">3</span>
+        <span class="word-guide"> desde&nbsp;cero</span>
+      </h1>
+      <p class="hero-desc">Aprende a dar estilo, color, layout y animaciones a tus páginas web. Esta guía cubre todo CSS3: selectores, box model, Flexbox, Grid, transiciones, variables y diseño responsive.</p>
+      <div class="hero-chips">
+        <span class="chip purple">8 capítulos</span>
+        <span class="chip green">25+ propiedades</span>
+        <span class="chip blue">Demos en vivo</span>
+        <span class="chip amber">Código copiable</span>
+      </div>
+    </div>
+
+    <!-- teaser code snippet -->
+    <div class="hero-teaser">
+      <div class="ht-comment">/* Ejemplo CSS3 */</div>
+      <div><span class="ht-sel">.tarjeta</span> <span class="ht-brace">{</span></div>
+      <div>  <span class="ht-prop">background</span><span class="ht-colon">:</span> <span class="ht-val">linear-gradient(135deg,</span></div>
+      <div>                  <span class="ht-val">#a855f7, #1572b6);</span></div>
+      <div>  <span class="ht-prop">border-radius</span><span class="ht-colon">:</span> <span class="ht-val">16px</span><span class="ht-colon">;</span></div>
+      <div>  <span class="ht-prop">box-shadow</span><span class="ht-colon">:</span> <span class="ht-val">0 8px 32px rgba(0,0,0,.4)</span><span class="ht-colon">;</span></div>
+      <div>  <span class="ht-prop">transition</span><span class="ht-colon">:</span> <span class="ht-val">transform .3s ease</span><span class="ht-colon">;</span></div>
+      <div>  <span class="ht-prop">animation</span><span class="ht-colon">:</span> <span class="ht-val">fadeIn .6s ease both</span><span class="ht-colon">;</span></div>
+      <div><span class="ht-brace">}</span></div>
+    </div>
+  </section>
+
+  <!-- CONTENT -->
+  <div class="content">
+
+    <!-- ═══ CAP 1 — QUÉ ES CSS3 ═══ -->
+    <section class="chapter c1" id="ch1">
+      <div class="chapter-header">
+        <span class="ch-num">01</span>
+        <div class="ch-icon">🎨</div>
+        <div><div class="ch-title">¿Qué es CSS3?</div><div class="ch-sub">Historia, propósito y cómo funciona con HTML</div></div>
+      </div>
+      <div class="prose">
+        <p><strong>CSS</strong> significa <em>Cascading Style Sheets</em> (Hojas de Estilo en Cascada). Es el lenguaje que controla la presentación visual de documentos HTML: colores, tipografía, espaciado, layout, animaciones y mucho más. Sin CSS, la web sería texto plano sin ningún estilo.</p>
+        <p>Fue creado por <strong>Håkon Wium Lie</strong> en 1994 y su tercera versión, <strong>CSS3</strong>, se desarrolló en módulos independientes que siguen creciendo. Introdujo características revolucionarias como gradientes, sombras, flexbox, grid, animaciones y variables nativas.</p>
+      </div>
+
+      <div class="callout purple">
+        <span class="callout-icon">💡</span>
+        <div><strong>Analogía:</strong> Si HTML es el esqueleto del cuerpo, CSS es la piel, la ropa y el maquillaje. Define exactamente cómo se ve cada elemento sin cambiar su estructura o contenido.</div>
+      </div>
+
+      <!-- Tres formas de aplicar CSS -->
+      <div class="code-wrap">
+        <div class="code-header">
+          <div class="code-dots"><span class="d1"></span><span class="d2"></span><span class="d3"></span></div>
+          <span class="code-file">formas-de-usar-css.html</span>
+          <button class="code-copy" onclick="copyCode(this)">copiar</button>
+        </div>
+        <div class="code-body"><div class="cl"><span class="clc"><span class="cm">/* ① CSS externo — RECOMENDADO */</span></span></div>
+<div class="cl"><span class="clc"><span class="tg">&lt;link</span> <span class="at">rel</span><span class="op">=</span><span class="vl">"stylesheet"</span> <span class="at">href</span><span class="op">=</span><span class="vl">"estilos.css"</span><span class="tg">/&gt;</span></span></div>
+<div class="cl"><span class="clc"></span></div>
+<div class="cl"><span class="clc"><span class="cm">/* ② CSS interno — dentro del &lt;head&gt; */</span></span></div>
+<div class="cl"><span class="clc"><span class="tg">&lt;style&gt;</span></span></div>
+<div class="cl"><span class="clc">  <span class="sel">p</span> <span class="op">{</span> <span class="prop">color</span><span class="op">:</span> <span class="vl">blue</span><span class="op">;</span> <span class="op">}</span></span></div>
+<div class="cl"><span class="clc"><span class="tg">&lt;/style&gt;</span></span></div>
+<div class="cl"><span class="clc"></span></div>
+<div class="cl"><span class="clc"><span class="cm">/* ③ CSS en línea — evitar siempre que sea posible */</span></span></div>
+<div class="cl"><span class="clc"><span class="tg">&lt;p</span> <span class="at">style</span><span class="op">=</span><span class="vl">"color: blue; font-size: 16px;"</span><span class="tg">&gt;</span><span class="pl">Texto</span><span class="tg">&lt;/p&gt;</span></span></div></div>
+      </div>
+
+      <div class="prop-grid">
+        <div class="prop-card"><div class="pc-prop">color</div><div class="pc-val">red / #fff / rgb()</div><div class="pc-desc">Color del texto del elemento</div></div>
+        <div class="prop-card"><div class="pc-prop">background</div><div class="pc-val">blue / gradient</div><div class="pc-desc">Color o imagen de fondo</div></div>
+        <div class="prop-card"><div class="pc-prop">font-size</div><div class="pc-val">16px / 1rem / 2em</div><div class="pc-desc">Tamaño de la fuente</div></div>
+        <div class="prop-card"><div class="pc-prop">margin</div><div class="pc-val">0 / 10px / auto</div><div class="pc-desc">Espacio exterior al elemento</div></div>
+        <div class="prop-card"><div class="pc-prop">padding</div><div class="pc-val">0 / 8px 16px</div><div class="pc-desc">Espacio interior al elemento</div></div>
+        <div class="prop-card"><div class="pc-prop">display</div><div class="pc-val">block / flex / grid</div><div class="pc-desc">Tipo de renderizado del elemento</div></div>
+      </div>
+    </section>
+
+    <!-- ═══ CAP 2 — SINTAXIS Y SELECTORES ═══ -->
+    <section class="chapter c2" id="ch2">
+      <div class="chapter-header">
+        <span class="ch-num">02</span>
+        <div class="ch-icon">🎯</div>
+        <div><div class="ch-title">Sintaxis y selectores</div><div class="ch-sub">Cómo apuntar exactamente al elemento correcto</div></div>
+      </div>
+      <div class="prose">
+        <p>La sintaxis CSS es simple: un <strong>selector</strong> apunta a uno o más elementos HTML, y dentro de llaves <code>{}</code> se escriben <strong>declaraciones</strong> compuestas por una propiedad y su valor. Los selectores son la parte más importante de CSS —definen <em>qué</em> se estiliza.</p>
+      </div>
+
+      <div class="code-wrap">
+        <div class="code-header">
+          <div class="code-dots"><span class="d1"></span><span class="d2"></span><span class="d3"></span></div>
+          <span class="code-file">selectores.css</span>
+          <button class="code-copy" onclick="copyCode(this)">copiar</button>
+        </div>
+        <div class="code-body"><div class="cl"><span class="clc"><span class="cm">/* ── SELECTORES BÁSICOS ───────────────── */</span></span></div>
+<div class="cl"><span class="clc"><span class="sel">p</span>           <span class="op">{</span> <span class="prop">color</span><span class="op">:</span> <span class="vl">white</span><span class="op">;</span> <span class="op">}</span>  <span class="cm">/* por etiqueta */</span></span></div>
+<div class="cl"><span class="clc"><span class="sel">.tarjeta</span>    <span class="op">{</span> <span class="prop">padding</span><span class="op">:</span> <span class="nm">1rem</span><span class="op">;</span> <span class="op">}</span>  <span class="cm">/* por clase */</span></span></div>
+<div class="cl"><span class="clc"><span class="sel">#logo</span>       <span class="op">{</span> <span class="prop">width</span><span class="op">:</span> <span class="nm">200px</span><span class="op">;</span> <span class="op">}</span>  <span class="cm">/* por ID (único) */</span></span></div>
+<div class="cl"><span class="clc"><span class="sel">*</span>           <span class="op">{</span> <span class="prop">box-sizing</span><span class="op">:</span> <span class="vl">border-box</span><span class="op">;</span> <span class="op">}</span> <span class="cm">/* universal */</span></span></div>
+<div class="cl"><span class="clc"></span></div>
+<div class="cl"><span class="clc"><span class="cm">/* ── SELECTORES COMBINADOS ────────────── */</span></span></div>
+<div class="cl"><span class="clc"><span class="sel">nav a</span>       <span class="op">{</span> <span class="prop">text-decoration</span><span class="op">:</span> <span class="vl">none</span><span class="op">;</span> <span class="op">}</span>  <span class="cm">/* descendiente */</span></span></div>
+<div class="cl"><span class="clc"><span class="sel">h1 + p</span>      <span class="op">{</span> <span class="prop">margin-top</span><span class="op">:</span> <span class="nm">0</span><span class="op">;</span> <span class="op">}</span>  <span class="cm">/* hermano adyacente */</span></span></div>
+<div class="cl"><span class="clc"><span class="sel">section > p</span> <span class="op">{</span> <span class="prop">color</span><span class="op">:</span> <span class="vl">gray</span><span class="op">;</span> <span class="op">}</span>  <span class="cm">/* hijo directo */</span></span></div>
+<div class="cl"><span class="clc"><span class="sel">h1, h2, h3</span>  <span class="op">{</span> <span class="prop">font-family</span><span class="op">:</span> <span class="vl">serif</span><span class="op">;</span> <span class="op">}</span>  <span class="cm">/* múltiples */</span></span></div>
+<div class="cl"><span class="clc"></span></div>
+<div class="cl"><span class="clc"><span class="cm">/* ── PSEUDOCLASES ─────────────────────── */</span></span></div>
+<div class="cl"><span class="clc"><span class="sel">a:hover</span>          <span class="op">{</span> <span class="prop">color</span><span class="op">:</span> <span class="vl">hotpink</span><span class="op">;</span> <span class="op">}</span></span></div>
+<div class="cl"><span class="clc"><span class="sel">input:focus</span>      <span class="op">{</span> <span class="prop">border-color</span><span class="op">:</span> <span class="vl">blue</span><span class="op">;</span> <span class="op">}</span></span></div>
+<div class="cl"><span class="clc"><span class="sel">li:first-child</span>   <span class="op">{</span> <span class="prop">font-weight</span><span class="op">:</span> <span class="vl">bold</span><span class="op">;</span> <span class="op">}</span></span></div>
+<div class="cl"><span class="clc"><span class="sel">li:nth-child(2n)</span> <span class="op">{</span> <span class="prop">background</span><span class="op">:</span> <span class="vl">#f0f0f0</span><span class="op">;</span> <span class="op">}</span>  <span class="cm">/* pares */</span></span></div>
+<div class="cl"><span class="clc"><span class="sel">p:not(.especial)</span> <span class="op">{</span> <span class="prop">color</span><span class="op">:</span> <span class="vl">gray</span><span class="op">;</span> <span class="op">}</span></span></div>
+<div class="cl"><span class="clc"></span></div>
+<div class="cl"><span class="clc"><span class="cm">/* ── PSEUDOELEMENTOS ─────────────────── */</span></span></div>
+<div class="cl"><span class="clc"><span class="sel">p::first-line</span>  <span class="op">{</span> <span class="prop">font-weight</span><span class="op">:</span> <span class="vl">bold</span><span class="op">;</span> <span class="op">}</span></span></div>
+<div class="cl"><span class="clc"><span class="sel">h2::before</span>     <span class="op">{</span> <span class="prop">content</span><span class="op">:</span> <span class="vl">"→ "</span><span class="op">;</span> <span class="prop">color</span><span class="op">:</span> <span class="vl">purple</span><span class="op">;</span> <span class="op">}</span></span></div>
+<div class="cl"><span class="clc"><span class="sel">.card::after</span>   <span class="op">{</span> <span class="prop">content</span><span class="op">:</span> <span class="vl">""</span><span class="op">;</span> <span class="prop">display</span><span class="op">:</span> <span class="vl">block</span><span class="op">;</span> <span class="op">}</span></span></div></div>
+      </div>
+
+      <!-- Especificidad -->
+      <h3 style="font-size:1rem;font-weight:700;color:var(--text-bright);margin:2rem 0 .8rem;">Cascada y Especificidad</h3>
+      <div class="prose"><p>Cuando dos reglas apuntan al mismo elemento, gana la de mayor <strong>especificidad</strong>. Si son iguales, gana la que aparece <em>después</em> en el código (cascada).</p></div>
+      <div class="spec-diagram">
+        <div class="spec-col a"><div class="sc-val">1,0,0,0</div><div class="sc-type">!important</div><div class="sc-ex">⚠️ Evitar<br/>siempre que<br/>sea posible</div></div>
+        <div class="spec-col b"><div class="sc-val">0,1,0,0</div><div class="sc-type">ID</div><div class="sc-ex">#logo<br/>#menu<br/>#hero</div></div>
+        <div class="spec-col c"><div class="sc-val">0,0,1,0</div><div class="sc-type">Clase / Pseudo</div><div class="sc-ex">.tarjeta<br/>:hover<br/>[attr]</div></div>
+        <div class="spec-col d"><div class="sc-val">0,0,0,1</div><div class="sc-type">Etiqueta</div><div class="sc-ex">p<br/>div<br/>h1</div></div>
+      </div>
+    </section>
+
+    <!-- ═══ CAP 3 — BOX MODEL ═══ -->
+    <section class="chapter c3" id="ch3">
+      <div class="chapter-header">
+        <span class="ch-num">03</span>
+        <div class="ch-icon">📦</div>
+        <div><div class="ch-title">Modelo de Caja</div><div class="ch-sub">Todo elemento HTML es una caja rectangular</div></div>
+      </div>
+      <div class="prose">
+        <p>El <strong>Box Model</strong> es el concepto más importante de CSS. Cada elemento HTML es una caja compuesta por cuatro capas: el <em>contenido</em>, el <em>padding</em> (relleno interior), el <em>border</em> (borde) y el <em>margin</em> (espacio exterior). El tamaño total del elemento es la suma de todas estas capas.</p>
+      </div>
+
+      <!-- Diagrama visual -->
+      <div class="box-model">
+        <div class="bm-outer">
+          <span class="bm-label">MARGIN — espacio exterior</span>
+          <div class="bm-border">
+            <span class="bm-label">BORDER — borde del elemento</span>
+            <div class="bm-padding">
+              <span class="bm-label">PADDING — relleno interior</span>
+              <div class="bm-content">CONTENT<br/><span style="font-size:.65rem;opacity:.6">width × height</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="code-wrap">
+        <div class="code-header">
+          <div class="code-dots"><span class="d1"></span><span class="d2"></span><span class="d3"></span></div>
+          <span class="code-file">box-model.css</span>
+          <button class="code-copy" onclick="copyCode(this)">copiar</button>
+        </div>
+        <div class="code-body"><div class="cl"><span class="clc"><span class="cm">/* Regla de oro: aplicar siempre */</span></span></div>
+<div class="cl"><span class="clc"><span class="sel">*</span> <span class="op">{</span> <span class="prop">box-sizing</span><span class="op">:</span> <span class="vl">border-box</span><span class="op">;</span> <span class="op">}</span></span></div>
+<div class="cl"><span class="clc"></span></div>
+<div class="cl"><span class="clc"><span class="sel">.caja</span> <span class="op">{</span></span></div>
+<div class="cl"><span class="clc">  <span class="cm">/* CONTENT */</span></span></div>
+<div class="cl"><span class="clc">  <span class="prop">width</span><span class="op">:</span>  <span class="nm">300px</span><span class="op">;</span></span></div>
+<div class="cl"><span class="clc">  <span class="prop">height</span><span class="op">:</span> <span class="nm">150px</span><span class="op">;</span></span></div>
+<div class="cl"><span class="clc"></span></div>
+<div class="cl"><span class="clc">  <span class="cm">/* PADDING — shorthand: arriba/abajo derecha/izquierda */</span></span></div>
+<div class="cl"><span class="clc">  <span class="prop">padding</span><span class="op">:</span> <span class="nm">16px</span> <span class="nm">24px</span><span class="op">;</span></span></div>
+<div class="cl"><span class="clc"></span></div>
+<div class="cl"><span class="clc">  <span class="cm">/* BORDER */</span></span></div>
+<div class="cl"><span class="clc">  <span class="prop">border</span><span class="op">:</span> <span class="nm">2px</span> <span class="vl">solid</span> <span class="vl">#a855f7</span><span class="op">;</span></span></div>
+<div class="cl"><span class="clc">  <span class="prop">border-radius</span><span class="op">:</span> <span class="nm">12px</span><span class="op">;</span>  <span class="cm">/* esquinas redondeadas */</span></span></div>
+<div class="cl"><span class="clc"></span></div>
+<div class="cl"><span class="clc">  <span class="cm">/* MARGIN — auto centra horizontalmente */</span></span></div>
+<div class="cl"><span class="clc">  <span class="prop">margin</span><span class="op">:</span> <span class="nm">20px</span> <span class="vl">auto</span><span class="op">;</span></span></div>
+<div class="cl"><span class="clc"></span></div>
+<div class="cl"><span class="clc">  <span class="cm">/* SOMBRA (CSS3) */</span></span></div>
+<div class="cl"><span class="clc">  <span class="prop">box-shadow</span><span class="op">:</span> <span class="nm">0</span> <span class="nm">8px</span> <span class="nm">24px</span> <span class="vl">rgba</span><span class="op">(</span><span class="nm">168</span><span class="op">,</span><span class="nm">85</span><span class="op">,</span><span class="nm">247</span><span class="op">,</span><span class="nm">.3</span><span class="op">);</span></span></div>
+<div class="cl"><span class="clc"><span class="op">}</span></span></div>
+<div class="cl"><span class="clc"></span></div>
+<div class="cl"><span class="clc"><span class="cm">/* Shorthand de margin/padding: arriba derecha abajo izquierda (reloj) */</span></span></div>
+<div class="cl"><span class="clc"><span class="prop">margin</span><span class="op">:</span>  <span class="nm">10px</span> <span class="nm">20px</span> <span class="nm">10px</span> <span class="nm">20px</span><span class="op">;</span>  <span class="cm">/* = 10px 20px */</span></span></div>
+<div class="cl"><span class="clc"><span class="prop">padding</span><span class="op">:</span> <span class="nm">0</span><span class="op">;</span>  <span class="cm">/* todos los lados */</span></span></div></div>
+      </div>
+
+      <div class="callout info">
+        <span class="callout-icon">📐</span>
+        <div><strong>box-sizing: border-box</strong> — Con esta propiedad, el <code>width</code> y <code>height</code> que defines incluyen padding y border. Sin ella, el tamaño real es <em>mayor</em> al definido. Siempre aplica <code>* { box-sizing: border-box; }</code> al inicio de todo proyecto.</div>
+      </div>
+    </section>
+
+    <!-- ═══ CAP 4 — COLORES Y TIPOGRAFÍA ═══ -->
+    <section class="chapter c4" id="ch4">
+      <div class="chapter-header">
+        <span class="ch-num">04</span>
+        <div class="ch-icon">🌈</div>
+        <div><div class="ch-title">Colores y Tipografía</div><div class="ch-sub">Paletas, gradientes, fuentes y texto en CSS3</div></div>
+      </div>
+      <div class="prose">
+        <p>CSS3 ofrece múltiples formas de definir colores y una amplia variedad de propiedades tipográficas. Con <code>@font-face</code> y Google Fonts puedes usar cualquier fuente del mundo; con <code>linear-gradient()</code> y <code>radial-gradient()</code> creas fondos sin imágenes.</p>
+      </div>
+
+      <div class="code-wrap">
+        <div class="code-header">
+          <div class="code-dots"><span class="d1"></span><span class="d2"></span><span class="d3"></span></div>
+          <span class="code-file">colores-tipografia.css</span>
+          <button class="code-copy" onclick="copyCode(this)">copiar</button>
+        </div>
+        <div class="code-body"><div class="cl"><span class="clc"><span class="cm">/* ── FORMATOS DE COLOR ──────────────────── */</span></span></div>
+<div class="cl"><span class="clc"><span class="sel">.color-ejemplos</span> <span class="op">{</span></span></div>
+<div class="cl"><span class="clc">  <span class="prop">color</span><span class="op">:</span> <span class="vl">red</span><span class="op">;</span>                  <span class="cm">/* nombre */</span></span></div>
+<div class="cl"><span class="clc">  <span class="prop">color</span><span class="op">:</span> <span class="vl">#a855f7</span><span class="op">;</span>              <span class="cm">/* hexadecimal */</span></span></div>
+<div class="cl"><span class="clc">  <span class="prop">color</span><span class="op">:</span> <span class="fn">rgb</span><span class="op">(</span><span class="nm">168</span><span class="op">,</span><span class="nm">85</span><span class="op">,</span><span class="nm">247</span><span class="op">);</span>        <span class="cm">/* RGB */</span></span></div>
+<div class="cl"><span class="clc">  <span class="prop">color</span><span class="op">:</span> <span class="fn">rgba</span><span class="op">(</span><span class="nm">168</span><span class="op">,</span><span class="nm">85</span><span class="op">,</span><span class="nm">247</span><span class="op">,</span><span class="nm">0.5</span><span class="op">);</span>   <span class="cm">/* RGBA con opacidad */</span></span></div>
+<div class="cl"><span class="clc">  <span class="prop">color</span><span class="op">:</span> <span class="fn">hsl</span><span class="op">(</span><span class="nm">271</span><span class="op">,</span><span class="nm">91%</span><span class="op">,</span><span class="nm">65%</span><span class="op">);</span>       <span class="cm">/* HSL: matiz, saturación, brillo */</span></span></div>
+<div class="cl"><span class="clc"><span class="op">}</span></span></div>
+<div class="cl"><span class="clc"></span></div>
+<div class="cl"><span class="clc"><span class="cm">/* ── GRADIENTES CSS3 ────────────────────── */</span></span></div>
+<div class="cl"><span class="clc"><span class="sel">.grad-lineal</span> <span class="op">{</span></span></div>
+<div class="cl"><span class="clc">  <span class="prop">background</span><span class="op">:</span> <span class="fn">linear-gradient</span><span class="op">(</span><span class="nm">135deg</span><span class="op">,</span> <span class="vl">#a855f7</span><span class="op">,</span> <span class="vl">#1572b6</span><span class="op">);</span></span></div>
+<div class="cl"><span class="clc"><span class="op">}</span></span></div>
+<div class="cl"><span class="clc"><span class="sel">.grad-radial</span> <span class="op">{</span></span></div>
+<div class="cl"><span class="clc">  <span class="prop">background</span><span class="op">:</span> <span class="fn">radial-gradient</span><span class="op">(</span><span class="vl">circle</span><span class="op">,</span> <span class="vl">#22c55e</span><span class="op">,</span> <span class="vl">#065f46</span><span class="op">);</span></span></div>
+<div class="cl"><span class="clc"><span class="op">}</span></span></div>
+<div class="cl"><span class="clc"></span></div>
+<div class="cl"><span class="clc"><span class="cm">/* ── TIPOGRAFÍA ─────────────────────────── */</span></span></div>
+<div class="cl"><span class="clc"><span class="sel">body</span> <span class="op">{</span></span></div>
+<div class="cl"><span class="clc">  <span class="prop">font-family</span><span class="op">:</span>  <span class="vl">'Roboto'</span><span class="op">,</span> <span class="vl">sans-serif</span><span class="op">;</span></span></div>
+<div class="cl"><span class="clc">  <span class="prop">font-size</span><span class="op">:</span>    <span class="nm">16px</span><span class="op">;</span>  <span class="cm">/* base = 1rem */</span></span></div>
+<div class="cl"><span class="clc">  <span class="prop">line-height</span><span class="op">:</span>  <span class="nm">1.6</span><span class="op">;</span>   <span class="cm">/* sin unidad = multiplicador */</span></span></div>
+<div class="cl"><span class="clc">  <span class="prop">letter-spacing</span><span class="op">:</span> <span class="nm">0.02em</span><span class="op">;</span></span></div>
+<div class="cl"><span class="clc"><span class="op">}</span></span></div>
+<div class="cl"><span class="clc"><span class="sel">h1</span> <span class="op">{</span></span></div>
+<div class="cl"><span class="clc">  <span class="prop">font-size</span><span class="op">:</span>   <span class="fn">clamp</span><span class="op">(</span><span class="nm">2rem</span><span class="op">,</span> <span class="nm">5vw</span><span class="op">,</span> <span class="nm">4rem</span><span class="op">);</span>  <span class="cm">/* CSS3 responsive */</span></span></div>
+<div class="cl"><span class="clc">  <span class="prop">font-weight</span><span class="op">:</span> <span class="nm">900</span><span class="op">;</span></span></div>
+<div class="cl"><span class="clc">  <span class="prop">text-shadow</span><span class="op">:</span> <span class="nm">0</span> <span class="nm">2px</span> <span class="nm">8px</span> <span class="fn">rgba</span><span class="op">(</span><span class="nm">0</span><span class="op">,</span><span class="nm">0</span><span class="op">,</span><span class="nm">0</span><span class="op">,</span><span class="nm">.3</span><span class="op">);</span></span></div>
+<div class="cl"><span class="clc"><span class="op">}</span></span></div>
+<div class="cl"><span class="clc"><span class="cm">/* Importar Google Fonts */</span></span></div>
+<div class="cl"><span class="clc"><span class="kw">@import</span> <span class="fn">url</span><span class="op">(</span><span class="st">'https://fonts.googleapis.com/css2?family=Poppins:wght@400;700&display=swap'</span><span class="op">);</span></span></div></div>
+      </div>
+
+      <!-- Swatches demo -->
+      <div class="preview"><div class="preview-bar"><span class="pdot"></span>Gradientes en vivo</div>
+        <div class="preview-body" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:12px;">
+          <div style="height:70px;border-radius:8px;background:linear-gradient(135deg,#a855f7,#1572b6);display:flex;align-items:center;justify-content:center;font-size:.7rem;font-weight:700;color:#fff;">135deg</div>
+          <div style="height:70px;border-radius:8px;background:linear-gradient(90deg,#22c55e,#065f46);display:flex;align-items:center;justify-content:center;font-size:.7rem;font-weight:700;color:#fff;">90deg</div>
+          <div style="height:70px;border-radius:8px;background:radial-gradient(circle,#f59e0b,#dc2626);display:flex;align-items:center;justify-content:center;font-size:.7rem;font-weight:700;color:#fff;">radial</div>
+          <div style="height:70px;border-radius:8px;background:linear-gradient(180deg,#38bdf8,#0284c7);display:flex;align-items:center;justify-content:center;font-size:.7rem;font-weight:700;color:#fff;">180deg</div>
+          <div style="height:70px;border-radius:8px;background:conic-gradient(from 0deg,#a855f7,#22c55e,#f59e0b,#a855f7);display:flex;align-items:center;justify-content:center;font-size:.7rem;font-weight:700;color:#fff;">conic</div>
+          <div style="height:70px;border-radius:8px;background:linear-gradient(135deg,#ec4899,#8b5cf6,#06b6d4);display:flex;align-items:center;justify-content:center;font-size:.7rem;font-weight:700;color:#fff;">3 colores</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══ CAP 5 — FLEXBOX ═══ -->
+    <section class="chapter c5" id="ch5">
+      <div class="chapter-header">
+        <span class="ch-num">05</span>
+        <div class="ch-icon">↔️</div>
+        <div><div class="ch-title">Flexbox</div><div class="ch-sub">Layout unidimensional: filas o columnas</div></div>
+      </div>
+      <div class="prose">
+        <p><strong>Flexbox</strong> (Flexible Box Layout) es un módulo CSS3 diseñado para distribuir elementos en <em>una dimensión</em> (fila o columna). Permite alinear, distribuir y ordenar elementos de forma sencilla, sin floats ni posicionamiento manual. Es el método más usado para navbars, cards y componentes.</p>
+      </div>
+
+      <div class="code-wrap">
+        <div class="code-header">
+          <div class="code-dots"><span class="d1"></span><span class="d2"></span><span class="d3"></span></div>
+          <span class="code-file">flexbox.css</span>
+          <button class="code-copy" onclick="copyCode(this)">copiar</button>
+        </div>
+        <div class="code-body"><div class="cl"><span class="clc"><span class="cm">/* ── CONTENEDOR FLEX ─────────────────── */</span></span></div>
+<div class="cl"><span class="clc"><span class="sel">.contenedor</span> <span class="op">{</span></span></div>
+<div class="cl"><span class="clc">  <span class="prop">display</span><span class="op">:</span>         <span class="vl">flex</span><span class="op">;</span></span></div>
+<div class="cl"><span class="clc">  <span class="prop">flex-direction</span><span class="op">:</span>  <span class="vl">row</span><span class="op">;</span>         <span class="cm">/* row | column | row-reverse */</span></span></div>
+<div class="cl"><span class="clc">  <span class="prop">justify-content</span><span class="op">:</span> <span class="vl">space-between</span><span class="op">;</span> <span class="cm">/* eje principal */</span></span></div>
+<div class="cl"><span class="clc">  <span class="prop">align-items</span><span class="op">:</span>     <span class="vl">center</span><span class="op">;</span>       <span class="cm">/* eje transversal */</span></span></div>
+<div class="cl"><span class="clc">  <span class="prop">gap</span><span class="op">:</span>             <span class="nm">16px</span><span class="op">;</span>         <span class="cm">/* espacio entre hijos */</span></span></div>
+<div class="cl"><span class="clc">  <span class="prop">flex-wrap</span><span class="op">:</span>       <span class="vl">wrap</span><span class="op">;</span>         <span class="cm">/* salto de línea automático */</span></span></div>
+<div class="cl"><span class="clc"><span class="op">}</span></span></div>
+<div class="cl"><span class="clc"></span></div>
+<div class="cl"><span class="clc"><span class="cm">/* ── ÍTEMS FLEX ─────────────────────── */</span></span></div>
+<div class="cl"><span class="clc"><span class="sel">.item</span> <span class="op">{</span></span></div>
+<div class="cl"><span class="clc">  <span class="prop">flex</span><span class="op">:</span>       <span class="nm">1</span><span class="op">;</span>     <span class="cm">/* crece para ocupar espacio disponible */</span></span></div>
+<div class="cl"><span class="clc">  <span class="prop">flex-grow</span><span class="op">:</span>  <span class="nm">1</span><span class="op">;</span>     <span class="cm">/* cuánto crece */</span></span></div>
+<div class="cl"><span class="clc">  <span class="prop">flex-shrink</span><span class="op">:</span> <span class="nm">0</span><span class="op">;</span>     <span class="cm">/* si puede encogerse */</span></span></div>
+<div class="cl"><span class="clc">  <span class="prop">flex-basis</span><span class="op">:</span>  <span class="nm">200px</span><span class="op">;</span> <span class="cm">/* tamaño base */</span></span></div>
+<div class="cl"><span class="clc">  <span class="prop">align-self</span><span class="op">:</span>  <span class="vl">flex-end</span><span class="op">;</span> <span class="cm">/* sobreescribe align-items para este ítem */</span></span></div>
+<div class="cl"><span class="clc">  <span class="prop">order</span><span class="op">:</span>       <span class="nm">2</span><span class="op">;</span>     <span class="cm">/* cambia el orden visual */</span></span></div>
+<div class="cl"><span class="clc"><span class="op">}</span></span></div></div>
+      </div>
+
+      <div class="preview"><div class="preview-bar"><span class="pdot"></span>justify-content — Demo en vivo</div>
+        <div class="preview-body dark">
+          <p style="font-size:.7rem;color:#94a3b8;margin-bottom:.6rem;font-family:monospace;">space-between:</p>
+          <div class="flex-demo" style="justify-content:space-between;">
+            <div class="fd-box" style="background:#a855f7;max-width:70px;">A</div>
+            <div class="fd-box" style="background:#7c3aed;max-width:70px;">B</div>
+            <div class="fd-box" style="background:#6d28d9;max-width:70px;">C</div>
+          </div>
+          <p style="font-size:.7rem;color:#94a3b8;margin:.8rem 0 .6rem;font-family:monospace;">center + gap:</p>
+          <div class="flex-demo" style="justify-content:center;gap:12px;">
+            <div class="fd-box" style="background:#22c55e;max-width:70px;flex:none;">A</div>
+            <div class="fd-box" style="background:#16a34a;max-width:70px;flex:none;">B</div>
+            <div class="fd-box" style="background:#15803d;max-width:70px;flex:none;">C</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══ CAP 6 — CSS GRID ═══ -->
+    <section class="chapter c6" id="ch6">
+      <div class="chapter-header">
+        <span class="ch-num">06</span>
+        <div class="ch-icon">⊞</div>
+        <div><div class="ch-title">CSS Grid</div><div class="ch-sub">Layout bidimensional: filas y columnas a la vez</div></div>
+      </div>
+      <div class="prose">
+        <p><strong>CSS Grid</strong> es el sistema de layout más poderoso de CSS. A diferencia de Flexbox (1D), Grid trabaja en <em>dos dimensiones</em> simultáneamente: filas y columnas. Es ideal para layouts de página completos, galerías y cualquier diseño con estructura bidimensional.</p>
+      </div>
+
+      <div class="code-wrap">
+        <div class="code-header">
+          <div class="code-dots"><span class="d1"></span><span class="d2"></span><span class="d3"></span></div>
+          <span class="code-file">css-grid.css</span>
+          <button class="code-copy" onclick="copyCode(this)">copiar</button>
+        </div>
+        <div class="code-body"><div class="cl"><span class="clc"><span class="cm">/* ── CONTENEDOR GRID ─────────────────── */</span></span></div>
+<div class="cl"><span class="clc"><span class="sel">.layout</span> <span class="op">{</span></span></div>
+<div class="cl"><span class="clc">  <span class="prop">display</span><span class="op">:</span>               <span class="vl">grid</span><span class="op">;</span></span></div>
+<div class="cl"><span class="clc">  <span class="prop">grid-template-columns</span><span class="op">:</span> <span class="nm">1fr</span> <span class="nm">2fr</span> <span class="nm">1fr</span><span class="op">;</span>  <span class="cm">/* 3 columnas */</span></span></div>
+<div class="cl"><span class="clc">  <span class="prop">grid-template-rows</span><span class="op">:</span>    <span class="nm">auto</span> <span class="nm">1fr</span> <span class="nm">auto</span><span class="op">;</span></span></div>
+<div class="cl"><span class="clc">  <span class="prop">gap</span><span class="op">:</span>                   <span class="nm">16px</span> <span class="nm">20px</span><span class="op">;</span>  <span class="cm">/* fila columna */</span></span></div>
+<div class="cl"><span class="clc">  <span class="prop">min-height</span><span class="op">:</span>            <span class="nm">100vh</span><span class="op">;</span></span></div>
+<div class="cl"><span class="clc"><span class="op">}</span></span></div>
+<div class="cl"><span class="clc"></span></div>
+<div class="cl"><span class="clc"><span class="cm">/* ── NOMBRAR ÁREAS ──────────────────── */</span></span></div>
+<div class="cl"><span class="clc"><span class="sel">.pagina</span> <span class="op">{</span></span></div>
+<div class="cl"><span class="clc">  <span class="prop">display</span><span class="op">:</span> <span class="vl">grid</span><span class="op">;</span></span></div>
+<div class="cl"><span class="clc">  <span class="prop">grid-template-areas</span><span class="op">:</span></span></div>
+<div class="cl"><span class="clc">    <span class="st">"header header header"</span></span></div>
+<div class="cl"><span class="clc">    <span class="st">"nav    main   aside"</span></span></div>
+<div class="cl"><span class="clc">    <span class="st">"footer footer footer"</span></span></div>
+<div class="cl"><span class="clc">  <span class="op">;</span></span></div>
+<div class="cl"><span class="clc">  <span class="prop">grid-template-columns</span><span class="op">:</span> <span class="nm">200px</span> <span class="nm">1fr</span> <span class="nm">180px</span><span class="op">;</span></span></div>
+<div class="cl"><span class="clc"><span class="op">}</span></span></div>
+<div class="cl"><span class="clc"><span class="sel">header</span> <span class="op">{</span> <span class="prop">grid-area</span><span class="op">:</span> <span class="vl">header</span><span class="op">;</span> <span class="op">}</span></span></div>
+<div class="cl"><span class="clc"><span class="sel">nav</span>    <span class="op">{</span> <span class="prop">grid-area</span><span class="op">:</span> <span class="vl">nav</span><span class="op">;</span>    <span class="op">}</span></span></div>
+<div class="cl"><span class="clc"><span class="sel">main</span>   <span class="op">{</span> <span class="prop">grid-area</span><span class="op">:</span> <span class="vl">main</span><span class="op">;</span>   <span class="op">}</span></span></div>
+<div class="cl"><span class="clc"></span></div>
+<div class="cl"><span class="clc"><span class="cm">/* ── REPEAT Y AUTOFILL ──────────────── */</span></span></div>
+<div class="cl"><span class="clc"><span class="sel">.galeria</span> <span class="op">{</span></span></div>
+<div class="cl"><span class="clc">  <span class="prop">display</span><span class="op">:</span> <span class="vl">grid</span><span class="op">;</span></span></div>
+<div class="cl"><span class="clc">  <span class="prop">grid-template-columns</span><span class="op">:</span> <span class="fn">repeat</span><span class="op">(</span><span class="vl">auto-fill</span><span class="op">,</span> <span class="fn">minmax</span><span class="op">(</span><span class="nm">200px</span><span class="op">,</span> <span class="nm">1fr</span><span class="op">));</span></span></div>
+<div class="cl"><span class="clc">  <span class="prop">gap</span><span class="op">:</span> <span class="nm">1rem</span><span class="op">;</span></span></div>
+<div class="cl"><span class="clc"><span class="op">}</span>  <span class="cm">/* crea columnas responsivas automáticamente */</span></span></div></div>
+      </div>
+
+      <div class="preview"><div class="preview-bar"><span class="pdot"></span>Grid auto-fill — Demo en vivo</div>
+        <div class="preview-body dark">
+          <div class="grid-demo">
+            <div class="gd-box" style="background:#ec4899;">1</div>
+            <div class="gd-box" style="background:#db2777;">2</div>
+            <div class="gd-box" style="background:#be185d;">3</div>
+            <div class="gd-box" style="background:#9d174d;">4</div>
+            <div class="gd-box" style="background:#831843;">5</div>
+            <div class="gd-box" style="background:#ec4899;">6</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══ CAP 7 — TRANSICIONES Y ANIMACIONES ═══ -->
+    <section class="chapter c7" id="ch7">
+      <div class="chapter-header">
+        <span class="ch-num">07</span>
+        <div class="ch-icon">✨</div>
+        <div><div class="ch-title">Transiciones &amp; Animaciones</div><div class="ch-sub">Movimiento y vida con CSS3 puro</div></div>
+      </div>
+      <div class="prose">
+        <p>CSS3 permite agregar movimiento sin JavaScript. Las <strong>transiciones</strong> (<code>transition</code>) generan un cambio suave entre dos estados. Las <strong>animaciones</strong> (<code>@keyframes</code> + <code>animation</code>) permiten secuencias complejas con múltiples pasos, sin necesidad de ningún script.</p>
+      </div>
+
+      <div class="code-wrap">
+        <div class="code-header">
+          <div class="code-dots"><span class="d1"></span><span class="d2"></span><span class="d3"></span></div>
+          <span class="code-file">animaciones.css</span>
+          <button class="code-copy" onclick="copyCode(this)">copiar</button>
+        </div>
+        <div class="code-body"><div class="cl"><span class="clc"><span class="cm">/* ── TRANSICIONES ─────────────────────── */</span></span></div>
+<div class="cl"><span class="clc"><span class="sel">.boton</span> <span class="op">{</span></span></div>
+<div class="cl"><span class="clc">  <span class="prop">background</span><span class="op">:</span> <span class="vl">#a855f7</span><span class="op">;</span></span></div>
+<div class="cl"><span class="clc">  <span class="prop">transform</span><span class="op">:</span>  <span class="fn">scale</span><span class="op">(</span><span class="nm">1</span><span class="op">);</span></span></div>
+<div class="cl"><span class="clc">  <span class="cm">/* propiedad | duración | función | retraso */</span></span></div>
+<div class="cl"><span class="clc">  <span class="prop">transition</span><span class="op">:</span> <span class="vl">background .3s ease</span><span class="op">,</span> <span class="vl">transform .2s ease</span><span class="op">;</span></span></div>
+<div class="cl"><span class="clc"><span class="op">}</span></span></div>
+<div class="cl"><span class="clc"><span class="sel">.boton:hover</span> <span class="op">{</span></span></div>
+<div class="cl"><span class="clc">  <span class="prop">background</span><span class="op">:</span> <span class="vl">#9333ea</span><span class="op">;</span></span></div>
+<div class="cl"><span class="clc">  <span class="prop">transform</span><span class="op">:</span>  <span class="fn">scale</span><span class="op">(</span><span class="nm">1.06</span><span class="op">);</span></span></div>
+<div class="cl"><span class="clc"><span class="op">}</span></span></div>
+<div class="cl"><span class="clc"></span></div>
+<div class="cl"><span class="clc"><span class="cm">/* ── @KEYFRAMES ────────────────────────── */</span></span></div>
+<div class="cl"><span class="clc"><span class="kw">@keyframes</span> <span class="fn">aparecer</span> <span class="op">{</span></span></div>
+<div class="cl"><span class="clc">  <span class="nm">from</span> <span class="op">{</span> <span class="prop">opacity</span><span class="op">:</span> <span class="nm">0</span><span class="op">;</span> <span class="prop">transform</span><span class="op">:</span> <span class="fn">translateY</span><span class="op">(</span><span class="nm">20px</span><span class="op">);</span> <span class="op">}</span></span></div>
+<div class="cl"><span class="clc">  <span class="nm">to</span>   <span class="op">{</span> <span class="prop">opacity</span><span class="op">:</span> <span class="nm">1</span><span class="op">;</span> <span class="prop">transform</span><span class="op">:</span> <span class="fn">translateY</span><span class="op">(</span><span class="nm">0</span><span class="op">);</span>    <span class="op">}</span></span></div>
+<div class="cl"><span class="clc"><span class="op">}</span></span></div>
+<div class="cl"><span class="clc"><span class="kw">@keyframes</span> <span class="fn">latir</span> <span class="op">{</span></span></div>
+<div class="cl"><span class="clc">  <span class="nm">0%</span><span class="op">,</span> <span class="nm">100%</span> <span class="op">{</span> <span class="prop">transform</span><span class="op">:</span> <span class="fn">scale</span><span class="op">(</span><span class="nm">1</span><span class="op">);</span>    <span class="op">}</span></span></div>
+<div class="cl"><span class="clc">  <span class="nm">50%</span>       <span class="op">{</span> <span class="prop">transform</span><span class="op">:</span> <span class="fn">scale</span><span class="op">(</span><span class="nm">1.15</span><span class="op">);</span> <span class="op">}</span></span></div>
+<div class="cl"><span class="clc"><span class="op">}</span></span></div>
+<div class="cl"><span class="clc"></span></div>
+<div class="cl"><span class="clc"><span class="cm">/* ── APLICAR ANIMACIÓN ─────────────────── */</span></span></div>
+<div class="cl"><span class="clc"><span class="sel">.tarjeta</span> <span class="op">{</span></span></div>
+<div class="cl"><span class="clc">  <span class="cm">/* nombre | duración | función | retraso | iteraciones | dirección */</span></span></div>
+<div class="cl"><span class="clc">  <span class="prop">animation</span><span class="op">:</span> <span class="vl">aparecer .6s ease both</span><span class="op">;</span></span></div>
+<div class="cl"><span class="clc"><span class="op">}</span></span></div>
+<div class="cl"><span class="clc"><span class="sel">.corazon</span> <span class="op">{</span></span></div>
+<div class="cl"><span class="clc">  <span class="prop">animation</span><span class="op">:</span> <span class="vl">latir 1s ease infinite</span><span class="op">;</span></span></div>
+<div class="cl"><span class="clc"><span class="op">}</span></span></div>
+<div class="cl"><span class="clc"></span></div>
+<div class="cl"><span class="clc"><span class="cm">/* ── TRANSFORM (sin JS) ─────────────────── */</span></span></div>
+<div class="cl"><span class="clc"><span class="sel">.elemento</span><span class="op">:</span><span class="sel">hover</span> <span class="op">{</span></span></div>
+<div class="cl"><span class="clc">  <span class="prop">transform</span><span class="op">:</span> <span class="fn">rotate</span><span class="op">(</span><span class="nm">45deg</span><span class="op">)</span> <span class="fn">scale</span><span class="op">(</span><span class="nm">1.1</span><span class="op">)</span> <span class="fn">translateX</span><span class="op">(</span><span class="nm">10px</span><span class="op">);</span></span></div>
+<div class="cl"><span class="clc"><span class="op">}</span></span></div></div>
+      </div>
+
+      <!-- Live demos -->
+      <div class="preview"><div class="preview-bar"><span class="pdot"></span>Animaciones @keyframes — Demo en vivo</div>
+        <div class="preview-body dark">
+          <div class="anim-demo">
+            <div><div class="anim-box anim-pulse">pulse</div></div>
+            <div><div class="anim-box anim-spin">spin</div></div>
+            <div><div class="anim-box anim-bounce">bounce</div></div>
+            <div><div class="anim-box anim-fade">fade</div></div>
+            <div><div class="anim-box anim-slide">slide</div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="preview" style="margin-top:1rem;"><div class="preview-bar"><span class="pdot"></span>Transiciones al hover — pasa el cursor sobre los botones</div>
+        <div class="preview-body dark">
+          <div class="trans-demo">
+            <button class="td-btn t1">Escala + color</button>
+            <button class="td-btn t2">Fill on hover</button>
+            <button class="td-btn t3">Glow shadow</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══ CAP 8 — VARIABLES Y RESPONSIVE ═══ -->
+    <section class="chapter c8" id="ch8">
+      <div class="chapter-header">
+        <span class="ch-num">08</span>
+        <div class="ch-icon">📱</div>
+        <div><div class="ch-title">Variables CSS &amp; Diseño Responsive</div><div class="ch-sub">Custom properties y media queries para todos los dispositivos</div></div>
+      </div>
+      <div class="prose">
+        <p>Las <strong>variables CSS</strong> (Custom Properties) permiten definir valores reutilizables con la sintaxis <code>--nombre-variable</code> y usarlos con <code>var()</code>. Las <strong>media queries</strong> permiten aplicar estilos distintos según el tamaño de pantalla, creando diseños <em>responsive</em> que funcionan en móvil, tablet y escritorio.</p>
+      </div>
+
+      <div class="code-wrap">
+        <div class="code-header">
+          <div class="code-dots"><span class="d1"></span><span class="d2"></span><span class="d3"></span></div>
+          <span class="code-file">variables-responsive.css</span>
+          <button class="code-copy" onclick="copyCode(this)">copiar</button>
+        </div>
+        <div class="code-body"><div class="cl"><span class="clc"><span class="cm">/* ── VARIABLES CSS (Custom Properties) ── */</span></span></div>
+<div class="cl"><span class="clc"><span class="sel">:root</span> <span class="op">{</span></span></div>
+<div class="cl"><span class="clc">  <span class="cm">/* Paleta de colores */</span></span></div>
+<div class="cl"><span class="clc">  <span class="prop">--color-primario</span><span class="op">:</span>  <span class="vl">#a855f7</span><span class="op">;</span></span></div>
+<div class="cl"><span class="clc">  <span class="prop">--color-acento</span><span class="op">:</span>    <span class="vl">#22c55e</span><span class="op">;</span></span></div>
+<div class="cl"><span class="clc">  <span class="prop">--color-fondo</span><span class="op">:</span>     <span class="vl">#0a0f1a</span><span class="op">;</span></span></div>
+<div class="cl"><span class="clc">  <span class="prop">--color-texto</span><span class="op">:</span>     <span class="vl">#e2e8f0</span><span class="op">;</span></span></div>
+<div class="cl"><span class="clc">  <span class="cm">/* Tipografía */</span></span></div>
+<div class="cl"><span class="clc">  <span class="prop">--fuente-principal</span><span class="op">:</span> <span class="vl">'Poppins', sans-serif</span><span class="op">;</span></span></div>
+<div class="cl"><span class="clc">  <span class="prop">--tamaño-base</span><span class="op">:</span>     <span class="nm">16px</span><span class="op">;</span></span></div>
+<div class="cl"><span class="clc">  <span class="cm">/* Espaciado */</span></span></div>
+<div class="cl"><span class="clc">  <span class="prop">--espacio-sm</span><span class="op">:</span>  <span class="nm">8px</span><span class="op">;</span></span></div>
+<div class="cl"><span class="clc">  <span class="prop">--espacio-md</span><span class="op">:</span>  <span class="nm">16px</span><span class="op">;</span></span></div>
+<div class="cl"><span class="clc">  <span class="prop">--espacio-lg</span><span class="op">:</span>  <span class="nm">32px</span><span class="op">;</span></span></div>
+<div class="cl"><span class="clc">  <span class="cm">/* Bordes */</span></span></div>
+<div class="cl"><span class="clc">  <span class="prop">--radio-sm</span><span class="op">:</span>    <span class="nm">6px</span><span class="op">;</span></span></div>
+<div class="cl"><span class="clc">  <span class="prop">--radio-lg</span><span class="op">:</span>    <span class="nm">16px</span><span class="op">;</span></span></div>
+<div class="cl"><span class="clc"><span class="op">}</span></span></div>
+<div class="cl"><span class="clc"></span></div>
+<div class="cl"><span class="clc"><span class="cm">/* Usar variables */</span></span></div>
+<div class="cl"><span class="clc"><span class="sel">.tarjeta</span> <span class="op">{</span></span></div>
+<div class="cl"><span class="clc">  <span class="prop">background</span><span class="op">:</span>    <span class="fn">var</span><span class="op">(</span><span class="prop">--color-primario</span><span class="op">);</span></span></div>
+<div class="cl"><span class="clc">  <span class="prop">padding</span><span class="op">:</span>       <span class="fn">var</span><span class="op">(</span><span class="prop">--espacio-md</span><span class="op">)</span> <span class="fn">var</span><span class="op">(</span><span class="prop">--espacio-lg</span><span class="op">);</span></span></div>
+<div class="cl"><span class="clc">  <span class="prop">border-radius</span><span class="op">:</span> <span class="fn">var</span><span class="op">(</span><span class="prop">--radio-lg</span><span class="op">);</span></span></div>
+<div class="cl"><span class="clc">  <span class="prop">color</span><span class="op">:</span>         <span class="fn">var</span><span class="op">(</span><span class="prop">--color-texto</span><span class="op">);</span></span></div>
+<div class="cl"><span class="clc"><span class="op">}</span></span></div>
+<div class="cl"><span class="clc"></span></div>
+<div class="cl"><span class="clc"><span class="cm">/* ── MEDIA QUERIES (Responsive) ─────── */</span></span></div>
+<div class="cl"><span class="clc"><span class="cm">/* Mobile-first: base = móvil, luego ampliar */</span></span></div>
+<div class="cl"><span class="clc"><span class="sel">.contenedor</span> <span class="op">{</span></span></div>
+<div class="cl"><span class="clc">  <span class="prop">grid-template-columns</span><span class="op">:</span> <span class="nm">1fr</span><span class="op">;</span>  <span class="cm">/* móvil: 1 columna */</span></span></div>
+<div class="cl"><span class="clc"><span class="op">}</span></span></div>
+<div class="cl"><span class="clc"><span class="cm">/* Tablet ≥ 768px */</span></span></div>
+<div class="cl"><span class="clc"><span class="kw">@media</span> <span class="op">(</span><span class="prop">min-width</span><span class="op">:</span> <span class="nm">768px</span><span class="op">)</span> <span class="op">{</span></span></div>
+<div class="cl"><span class="clc">  <span class="sel">.contenedor</span> <span class="op">{</span> <span class="prop">grid-template-columns</span><span class="op">:</span> <span class="nm">1fr</span> <span class="nm">1fr</span><span class="op">;</span> <span class="op">}</span></span></div>
+<div class="cl"><span class="clc"><span class="op">}</span></span></div>
+<div class="cl"><span class="clc"><span class="cm">/* Escritorio ≥ 1024px */</span></span></div>
+<div class="cl"><span class="clc"><span class="kw">@media</span> <span class="op">(</span><span class="prop">min-width</span><span class="op">:</span> <span class="nm">1024px</span><span class="op">)</span> <span class="op">{</span></span></div>
+<div class="cl"><span class="clc">  <span class="sel">.contenedor</span> <span class="op">{</span> <span class="prop">grid-template-columns</span><span class="op">:</span> <span class="nm">1fr</span> <span class="nm">2fr</span> <span class="nm">1fr</span><span class="op">;</span> <span class="op">}</span></span></div>
+<div class="cl"><span class="clc"><span class="op">}</span></span></div>
+<div class="cl"><span class="clc"><span class="cm">/* Preferencia de tema oscuro */</span></span></div>
+<div class="cl"><span class="clc"><span class="kw">@media</span> <span class="op">(</span><span class="prop">prefers-color-scheme</span><span class="op">:</span> <span class="vl">dark</span><span class="op">)</span> <span class="op">{</span></span></div>
+<div class="cl"><span class="clc">  <span class="sel">:root</span> <span class="op">{</span> <span class="prop">--color-fondo</span><span class="op">:</span> <span class="vl">#000</span><span class="op">;</span> <span class="op">}</span></span></div>
+<div class="cl"><span class="clc"><span class="op">}</span></span></div></div>
+      </div>
+
+      <!-- variables demo live -->
+      <div class="vars-demo">
+        <div class="vd-title">Variables definidas en :root</div>
+        <div class="vd-row"><div class="vd-swatch" style="background:#a855f7;"></div><span class="vd-name">--color-primario</span><span class="vd-val">#a855f7</span></div>
+        <div class="vd-row"><div class="vd-swatch" style="background:#22c55e;"></div><span class="vd-name">--color-acento</span><span class="vd-val">#22c55e</span></div>
+        <div class="vd-row"><div class="vd-swatch" style="background:#f59e0b;"></div><span class="vd-name">--color-alerta</span><span class="vd-val">#f59e0b</span></div>
+        <div class="vd-row"><div class="vd-swatch" style="background:#38bdf8;"></div><span class="vd-name">--color-info</span><span class="vd-val">#38bdf8</span></div>
+        <div class="vd-row"><div class="vd-swatch" style="background:#e2e8f0;border:1px solid #334;"></div><span class="vd-name">--color-texto</span><span class="vd-val">#e2e8f0</span></div>
+      </div>
+
+      <!-- Breakpoints reference -->
+      <table class="ref-table">
+        <thead><tr><th>Breakpoint</th><th>Ancho mínimo</th><th>Dispositivo objetivo</th><th>Uso</th></tr></thead>
+        <tbody>
+          <tr><td>xs (base)</td><td class="rt-val">0px</td><td>Móviles pequeños</td><td><span class="badge-tag badge-imp">Inicio mobile-first</span></td></tr>
+          <tr><td>sm</td><td class="rt-val">480px</td><td>Móviles grandes</td><td>Ajustes menores</td></tr>
+          <tr><td>md</td><td class="rt-val">768px</td><td>Tablets</td><td>2 columnas, cambios de layout</td></tr>
+          <tr><td>lg</td><td class="rt-val">1024px</td><td>Laptops</td><td>Layout completo de escritorio</td></tr>
+          <tr><td>xl</td><td class="rt-val">1280px</td><td>Monitores</td><td>Contenido más amplio</td></tr>
+          <tr><td>2xl</td><td class="rt-val">1536px</td><td>Pantallas grandes</td><td>Max-width y centrado</td></tr>
+        </tbody>
+      </table>
+
+      <div class="callout tip">
+        <span class="callout-icon">🚀</span>
+        <div><strong>¡Siguiente paso!</strong> Con HTML5 y CSS3 dominados, el paso natural es aprender <strong>JavaScript</strong> para dar interactividad a tus páginas, y luego explorar frameworks como <strong>React</strong> o <strong>Vue</strong> para aplicaciones modernas.</div>
+      </div>
+
+    </section>
+
+  </div><!-- /content -->
+</main>
+
+<!-- ░░ FOOTER ░░ -->
+<footer>
+  <p><strong>Centro de Bachillerato Tecnológico Industrial y de Servicios 144</strong></p>
+  <p>
+    <span>Especialidad: <strong>Inteligencia Artificial</strong></span>
+    <span class="sep">|</span>
+    <span>Alumno: <strong>Marco Antonio Carrascosa</strong></span>
+  </p>
+  <p style="margin-top:.4rem;opacity:.4;font-size:.7rem;">Cultura Digital 2 — Portafolio de Evidencias — Tarea 04</p>
+</footer>
+
+<script>
+  // scroll progress + active nav
+  const chapters = document.querySelectorAll('.chapter');
+  const navLinks  = document.querySelectorAll('.nav-link');
+  const prog      = document.getElementById('prog');
+  const pct       = document.getElementById('pct');
+
+  window.addEventListener('scroll', () => {
+    const scrolled = window.scrollY;
+    const total    = document.body.scrollHeight - window.innerHeight;
+    const p = Math.round((scrolled / total) * 100);
+    if (prog) prog.style.width = p + '%';
+    if (pct)  pct.textContent  = p + '%';
+
+    let current = '';
+    chapters.forEach(ch => {
+      if (ch.getBoundingClientRect().top <= 130) current = ch.id;
+    });
+    navLinks.forEach(link => {
+      link.classList.toggle('active', link.getAttribute('href') === '#' + current);
+    });
+  });
+
+  // copy code
+  function copyCode(btn) {
+    const block = btn.closest('.code-wrap').querySelector('.code-body');
+    navigator.clipboard.writeText(block.innerText).then(() => {
+      btn.textContent = '¡copiado!';
+      setTimeout(() => btn.textContent = 'copiar', 1800);
+    });
+  }
+</script>
+</body>
+</html>

@@ -1,0 +1,768 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Tim Berners-Lee — Cultura Digital 2</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,400;1,700&family=Montserrat:wght@300;400;600;700&family=Source+Serif+4:ital,wght@0,300;0,400;1,300&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --sky-dark:   #0b6e8a;
+      --sky-mid:    #1a9cbf;
+      --sky-light:  #7fd8f0;
+      --sky-pale:   #d0f1fa;
+      --brown:      #805420;
+      --brown-dark: #5a3a15;
+      --white:      #ffffff;
+      --ink:        #0e1a20;
+      --ink-soft:   #2d4450;
+      --paper:      #f5f9fa;
+      --accent:     #e8f8fd;
+    }
+
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Montserrat', sans-serif;
+      background: var(--paper);
+      color: var(--ink);
+      min-height: 100vh;
+    }
+
+    /* ── BARRA NAV ───────────────────────────────── */
+    .topbar {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      background: rgba(11, 110, 138, 0.92);
+      backdrop-filter: blur(10px);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.75rem 2rem;
+      border-bottom: 1px solid rgba(255,255,255,0.12);
+    }
+
+    .back-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.45rem 1.1rem;
+      border-radius: 50px;
+      border: 1.5px solid rgba(255,255,255,0.45);
+      background: rgba(255,255,255,0.1);
+      color: var(--white);
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      text-decoration: none;
+      cursor: pointer;
+      transition: background .2s, border-color .2s, transform .15s;
+    }
+    .back-btn:hover {
+      background: rgba(255,255,255,0.22);
+      border-color: rgba(255,255,255,0.8);
+      transform: translateX(-3px);
+    }
+    .back-btn svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+
+    .topbar-label {
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--sky-pale);
+      opacity: 0.75;
+    }
+
+    .topbar-tag {
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      color: var(--sky-pale);
+      background: rgba(255,255,255,0.12);
+      padding: 0.3rem 0.8rem;
+      border-radius: 50px;
+    }
+
+    /* ── HERO / PORTADA ARTÍCULO ─────────────────── */
+    .hero {
+      margin-top: 52px; /* topbar height */
+      min-height: 92vh;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* panel izquierdo — oscuro */
+    .hero-left {
+      background: var(--ink);
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 3.5rem 3rem 3.5rem 3.5rem;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* red de nodos decorativa — panel izquierdo */
+    .hero-left::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image:
+        radial-gradient(circle, rgba(127,216,240,0.18) 1.5px, transparent 1.5px);
+      background-size: 36px 36px;
+      pointer-events: none;
+    }
+
+    .hero-left::after {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      height: 60%;
+      background: linear-gradient(to top, var(--ink) 30%, transparent);
+      pointer-events: none;
+    }
+
+    .hero-content { position: relative; z-index: 2; }
+
+    .issue-label {
+      display: inline-block;
+      font-size: 0.65rem;
+      font-weight: 700;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--sky-light);
+      border-left: 3px solid var(--sky-mid);
+      padding-left: 0.65rem;
+      margin-bottom: 1.4rem;
+      animation: fadeIn .7s ease both;
+    }
+
+    .hero-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.6rem, 5vw, 4.2rem);
+      font-weight: 900;
+      color: var(--white);
+      line-height: 1.05;
+      letter-spacing: -0.02em;
+      animation: slideUp .8s ease both .1s;
+    }
+
+    .hero-title em {
+      font-style: italic;
+      color: var(--sky-light);
+    }
+
+    .hero-subtitle {
+      margin-top: 1rem;
+      font-family: 'Source Serif 4', serif;
+      font-size: 1rem;
+      font-weight: 300;
+      font-style: italic;
+      color: rgba(255,255,255,0.5);
+      line-height: 1.6;
+      animation: slideUp .8s ease both .2s;
+    }
+
+    .hero-meta {
+      margin-top: 2rem;
+      display: flex;
+      align-items: center;
+      gap: 1.2rem;
+      animation: slideUp .8s ease both .3s;
+    }
+
+    .hero-meta .author-dot {
+      width: 38px; height: 38px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--sky-mid), var(--sky-dark));
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 800; font-size: 0.8rem; color: var(--white);
+    }
+
+    .hero-meta .meta-text { font-size: 0.75rem; color: rgba(255,255,255,0.5); line-height: 1.6; }
+    .hero-meta .meta-text strong { color: rgba(255,255,255,0.85); font-weight: 600; }
+
+    /* panel derecho — celeste con ilustración */
+    .hero-right {
+      background: linear-gradient(155deg, var(--sky-mid) 0%, var(--sky-dark) 60%, #062f3d 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* web SVG illustration */
+    .web-illustration {
+      position: absolute;
+      inset: 0;
+      opacity: 0.18;
+    }
+
+    .portrait-frame {
+      position: relative;
+      z-index: 2;
+      width: min(280px, 65%);
+      aspect-ratio: 3/4;
+      border: 2px solid rgba(255,255,255,0.25);
+      border-radius: 4px;
+      overflow: hidden;
+      box-shadow: 0 30px 80px rgba(0,0,0,0.5);
+      animation: fadeIn 1s ease both .4s;
+    }
+
+    /* Retrato SVG de Tim */
+    .portrait-frame svg {
+      width: 100%;
+      height: 100%;
+    }
+
+    .year-badge {
+      position: absolute;
+      top: 1.5rem;
+      right: 1.5rem;
+      z-index: 3;
+      background: rgba(0,0,0,0.45);
+      border: 1px solid rgba(255,255,255,0.2);
+      backdrop-filter: blur(8px);
+      padding: 0.6rem 1rem;
+      border-radius: 4px;
+      text-align: center;
+    }
+    .year-badge .y { font-size: 1.6rem; font-weight: 900; color: var(--white); line-height: 1; font-family: 'Playfair Display', serif; }
+    .year-badge .yl { font-size: 0.55rem; letter-spacing: 0.2em; color: var(--sky-pale); text-transform: uppercase; }
+
+    /* scroll indicator */
+    .scroll-cue {
+      position: absolute;
+      bottom: 1.8rem;
+      left: 50%;
+      transform: translateX(-50%);
+      color: rgba(255,255,255,0.35);
+      font-size: 0.6rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.3rem;
+      animation: bounce 2.2s infinite;
+      z-index: 10;
+    }
+    .scroll-cue::after { content: '↓'; font-size: 1rem; }
+    @keyframes bounce {
+      0%,100% { transform: translateX(-50%) translateY(0); }
+      50%      { transform: translateX(-50%) translateY(7px); }
+    }
+
+    /* ── CONTENIDO DEL ARTÍCULO ──────────────────── */
+    .article-wrap {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 5rem 2rem 4rem;
+    }
+
+    .lead {
+      font-family: 'Source Serif 4', serif;
+      font-size: 1.2rem;
+      font-weight: 300;
+      line-height: 1.8;
+      color: var(--ink-soft);
+      border-left: 4px solid var(--sky-mid);
+      padding-left: 1.4rem;
+      margin-bottom: 2.5rem;
+      font-style: italic;
+    }
+
+    .article-wrap h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--sky-dark);
+      margin: 2.8rem 0 0.9rem;
+      padding-bottom: 0.4rem;
+      border-bottom: 1px solid rgba(26,156,191,0.2);
+    }
+
+    .article-wrap p {
+      font-family: 'Source Serif 4', serif;
+      font-size: 1rem;
+      line-height: 1.85;
+      color: var(--ink-soft);
+      margin-bottom: 1.2rem;
+    }
+
+    /* timeline */
+    .timeline {
+      margin: 2.5rem 0;
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+      border-left: 2px solid var(--sky-light);
+      padding-left: 1.8rem;
+    }
+
+    .tl-item {
+      position: relative;
+      padding-bottom: 1.6rem;
+    }
+    .tl-item::before {
+      content: '';
+      position: absolute;
+      left: -2.3rem;
+      top: 5px;
+      width: 12px; height: 12px;
+      border-radius: 50%;
+      background: var(--sky-mid);
+      border: 3px solid var(--paper);
+      box-shadow: 0 0 0 2px var(--sky-light);
+    }
+
+    .tl-year {
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      color: var(--sky-mid);
+      text-transform: uppercase;
+      margin-bottom: 0.2rem;
+    }
+
+    .tl-desc {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.88rem;
+      color: var(--ink-soft);
+      line-height: 1.5;
+    }
+    .tl-desc strong { color: var(--ink); }
+
+    /* quote highlight */
+    .blockquote {
+      background: linear-gradient(135deg, var(--accent), #e0f4fc);
+      border-left: 4px solid var(--sky-mid);
+      border-radius: 0 8px 8px 0;
+      padding: 1.4rem 1.8rem;
+      margin: 2.5rem 0;
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: 1.1rem;
+      color: var(--ink);
+      line-height: 1.7;
+      position: relative;
+    }
+    .blockquote::before {
+      content: '\201C';
+      font-size: 4rem;
+      line-height: 1;
+      color: var(--sky-light);
+      position: absolute;
+      top: -0.3rem;
+      left: 1rem;
+      font-family: 'Playfair Display', serif;
+    }
+    .blockquote span {
+      display: block;
+      margin-top: 0.7rem;
+      font-size: 0.72rem;
+      font-family: 'Montserrat', sans-serif;
+      font-style: normal;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      color: var(--sky-dark);
+      text-transform: uppercase;
+    }
+
+    /* fact cards */
+    .fact-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+      gap: 1rem;
+      margin: 2.5rem 0;
+    }
+
+    .fact-card {
+      background: var(--white);
+      border: 1px solid rgba(26,156,191,0.15);
+      border-radius: 10px;
+      padding: 1.2rem 1.3rem;
+      box-shadow: 0 2px 12px rgba(11,110,138,0.07);
+    }
+
+    .fact-card .fc-icon {
+      font-size: 1.5rem;
+      margin-bottom: 0.5rem;
+    }
+    .fact-card .fc-label {
+      font-size: 0.62rem;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--sky-mid);
+      margin-bottom: 0.2rem;
+    }
+    .fact-card .fc-value {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--ink);
+      font-family: 'Montserrat', sans-serif;
+    }
+
+    /* ── FOOTER ──────────────────────────────────── */
+    footer {
+      background: linear-gradient(135deg, var(--sky-dark), #062f3d);
+      color: var(--sky-pale);
+      text-align: center;
+      padding: 2rem 1.5rem;
+      font-size: 0.8rem;
+      line-height: 2;
+    }
+    footer strong { color: var(--white); }
+    footer .footer-divider { display: inline-block; margin: 0 0.6rem; opacity: 0.4; }
+
+    /* animations */
+    @keyframes fadeIn  { from { opacity:0 } to { opacity:1 } }
+    @keyframes slideUp {
+      from { opacity:0; transform:translateY(22px) }
+      to   { opacity:1; transform:translateY(0) }
+    }
+
+    /* responsive */
+    @media (max-width: 700px) {
+      .hero { grid-template-columns: 1fr; min-height: auto; }
+      .hero-left  { padding: 2.5rem 1.5rem; min-height: 60vh; }
+      .hero-right { min-height: 50vw; }
+      .article-wrap { padding: 3rem 1.2rem; }
+    }
+
+    /* ── FOTO REAL ──────────────────────────────── */
+    .photo-feature {
+      margin: 2.5rem 0;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 8px 40px rgba(11,110,138,0.18);
+    }
+    .photo-feature img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .photo-caption {
+      background: linear-gradient(160deg, var(--sky-dark) 0%, #062f3d 100%);
+      padding: 2rem 1.8rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 0.8rem;
+    }
+    .photo-caption .cap-tag {
+      font-size: 0.62rem;
+      font-weight: 700;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--sky-light);
+    }
+    .photo-caption .cap-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: var(--white);
+      line-height: 1.3;
+    }
+    .photo-caption .cap-text {
+      font-family: 'Source Serif 4', serif;
+      font-size: 0.85rem;
+      color: rgba(255,255,255,0.65);
+      line-height: 1.7;
+    }
+    @media (max-width: 600px) {
+      .photo-feature { grid-template-columns: 1fr; }
+      .photo-feature img { max-height: 260px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ░░ TOPBAR ░░ -->
+  <nav class="topbar">
+    <a href="portafolio.html" class="back-btn" onclick="history.back(); return false;">
+      <svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg>
+      Volver atrás
+    </a>
+    <span class="topbar-label">Cultura Digital 2</span>
+    <span class="topbar-tag">Tarea 01</span>
+  </nav>
+
+  <!-- ░░ HERO ░░ -->
+  <section class="hero">
+
+    <!-- Panel izquierdo -->
+    <div class="hero-left">
+      <div class="hero-content">
+        <span class="issue-label">Unidad 1 &nbsp;·&nbsp; Inteligencia Artificial</span>
+        <h1 class="hero-title">Tim<br/><em>Berners-Lee</em></h1>
+        <p class="hero-subtitle">El visionario británico que tejió la red que conectó al mundo entero.</p>
+        <div class="hero-meta">
+          <div class="author-dot">M</div>
+          <div class="meta-text">
+            <strong>Marco Antonio Carrascosa</strong><br/>
+            CBTis 144 &nbsp;·&nbsp; Especialidad IA
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Panel derecho -->
+    <div class="hero-right">
+
+      <!-- Patrón de web / nodos -->
+      <svg class="web-illustration" viewBox="0 0 600 700" xmlns="http://www.w3.org/2000/svg">
+        <g stroke="white" stroke-width="1" fill="none" opacity="0.6">
+          <line x1="50"  y1="100" x2="200" y2="200"/>
+          <line x1="200" y1="200" x2="400" y2="150"/>
+          <line x1="400" y1="150" x2="550" y2="280"/>
+          <line x1="200" y1="200" x2="300" y2="350"/>
+          <line x1="400" y1="150" x2="300" y2="350"/>
+          <line x1="300" y1="350" x2="150" y2="480"/>
+          <line x1="300" y1="350" x2="480" y2="500"/>
+          <line x1="550" y1="280" x2="480" y2="500"/>
+          <line x1="150" y1="480" x2="300" y2="600"/>
+          <line x1="480" y1="500" x2="300" y2="600"/>
+          <line x1="50"  y1="100" x2="150" y2="480"/>
+        </g>
+        <g fill="white" opacity="0.5">
+          <circle cx="50"  cy="100" r="5"/>
+          <circle cx="200" cy="200" r="7"/>
+          <circle cx="400" cy="150" r="6"/>
+          <circle cx="550" cy="280" r="5"/>
+          <circle cx="300" cy="350" r="9"/>
+          <circle cx="150" cy="480" r="5"/>
+          <circle cx="480" cy="500" r="6"/>
+          <circle cx="300" cy="600" r="5"/>
+        </g>
+      </svg>
+
+      <!-- Retrato ilustrado de Tim Berners-Lee -->
+      <div class="portrait-frame">
+        <svg viewBox="0 0 280 373" xmlns="http://www.w3.org/2000/svg">
+          <!-- fondo -->
+          <defs>
+            <linearGradient id="bgG" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%"   stop-color="#0e4a5a"/>
+              <stop offset="100%" stop-color="#0b2a35"/>
+            </linearGradient>
+            <linearGradient id="skinG" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%"   stop-color="#f5c9a0"/>
+              <stop offset="100%" stop-color="#e8a97a"/>
+            </linearGradient>
+          </defs>
+          <rect width="280" height="373" fill="url(#bgG)"/>
+
+          <!-- cuerpo / traje -->
+          <ellipse cx="140" cy="360" rx="110" ry="60" fill="#0d2b37"/>
+          <rect x="90" y="260" width="100" height="100" rx="6" fill="#163d4e"/>
+          <!-- corbata -->
+          <polygon points="140,258 132,290 140,300 148,290" fill="#1a9cbf"/>
+          <rect x="136" y="298" width="8" height="30" fill="#1a9cbf"/>
+          <!-- camisa cuello -->
+          <polygon points="110,258 140,278 120,258" fill="white" opacity="0.9"/>
+          <polygon points="170,258 140,278 160,258" fill="white" opacity="0.9"/>
+
+          <!-- cuello -->
+          <rect x="122" y="230" width="36" height="34" rx="8" fill="url(#skinG)"/>
+
+          <!-- cabeza -->
+          <ellipse cx="140" cy="190" rx="62" ry="68" fill="url(#skinG)"/>
+
+          <!-- cabello gris-blanco -->
+          <ellipse cx="140" cy="128" rx="62" ry="30" fill="#b8c8cc"/>
+          <ellipse cx="86"  cy="152" rx="18" ry="30" fill="#b8c8cc"/>
+          <ellipse cx="194" cy="152" rx="18" ry="30" fill="#b8c8cc"/>
+          <!-- entradas -->
+          <ellipse cx="100" cy="130" rx="15" ry="12" fill="url(#skinG)"/>
+          <ellipse cx="180" cy="130" rx="15" ry="12" fill="url(#skinG)"/>
+
+          <!-- orejas -->
+          <ellipse cx="79"  cy="190" rx="11" ry="14" fill="#e8a97a"/>
+          <ellipse cx="201" cy="190" rx="11" ry="14" fill="#e8a97a"/>
+
+          <!-- cejas -->
+          <path d="M108 165 Q120 160 130 165" stroke="#7a5535" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+          <path d="M150 165 Q160 160 172 165" stroke="#7a5535" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+
+          <!-- ojos -->
+          <ellipse cx="119" cy="177" rx="10" ry="8"  fill="white"/>
+          <ellipse cx="161" cy="177" rx="10" ry="8"  fill="white"/>
+          <circle  cx="120" cy="178" r="5.5" fill="#4a6fa5"/>
+          <circle  cx="162" cy="178" r="5.5" fill="#4a6fa5"/>
+          <circle  cx="121" cy="177" r="2.5" fill="#111"/>
+          <circle  cx="163" cy="177" r="2.5" fill="#111"/>
+          <circle  cx="122" cy="175" r="1"   fill="white" opacity="0.7"/>
+          <circle  cx="164" cy="175" r="1"   fill="white" opacity="0.7"/>
+
+          <!-- gafas -->
+          <rect x="105" y="168" width="30" height="20" rx="7" stroke="#888" stroke-width="1.8" fill="none"/>
+          <rect x="145" y="168" width="30" height="20" rx="7" stroke="#888" stroke-width="1.8" fill="none"/>
+          <line  x1="135" y1="177" x2="145" y2="177" stroke="#888" stroke-width="1.5"/>
+          <line  x1="75"  y1="173" x2="105" y2="173" stroke="#888" stroke-width="1.5"/>
+          <line  x1="175" y1="173" x2="205" y2="173" stroke="#888" stroke-width="1.5"/>
+
+          <!-- nariz -->
+          <path d="M135 185 Q140 200 145 185" stroke="#c88a60" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+
+          <!-- boca sonriente -->
+          <path d="M122 208 Q140 220 158 208" stroke="#c27a50" stroke-width="2" fill="none" stroke-linecap="round"/>
+
+          <!-- etiqueta WWW en esquina -->
+          <rect x="8" y="325" width="68" height="22" rx="4" fill="rgba(26,156,191,0.8)"/>
+          <text x="42" y="340" text-anchor="middle" font-family="monospace" font-size="10" font-weight="bold" fill="white">WWW</text>
+        </svg>
+      </div>
+
+      <!-- Año WWW -->
+      <div class="year-badge">
+        <div class="y">1989</div>
+        <div class="yl">Nace la WWW</div>
+      </div>
+
+      <div class="scroll-cue">leer nota</div>
+    </div>
+  </section>
+
+  <!-- ░░ ARTÍCULO ░░ -->
+  <article class="article-wrap">
+
+    <p class="lead">
+      Timothy John Berners-Lee nació el 8 de junio de 1955 en Londres, Inglaterra. Es el científico de la computación que inventó la World Wide Web en 1989, transformando para siempre la manera en que la humanidad accede, comparte y crea información.
+    </p>
+
+    <h2>¿Quién es Tim Berners-Lee?</h2>
+    <p>
+      Hijo de dos matemáticos que trabajaron en el primer computador comercial de la historia —el Ferranti Mark 1—, Berners-Lee creció rodeado de números y lógica. Estudió Física en el Queen's College de Oxford, donde también comenzó a experimentar con sus primeras computadoras caseras construidas a partir de componentes reciclados.
+    </p>
+    <p>
+      Su carrera lo llevó hasta el CERN, el Laboratorio Europeo de Física de Partículas en Ginebra, Suiza, donde en 1989 escribió una propuesta titulada <em>"Information Management: A Proposal"</em> que su jefe, Mike Sendall, catalogó simplemente como "vaga pero emocionante". Esa propuesta sería el embrión de la World Wide Web.
+    </p>
+
+    <div class="blockquote">
+      La web es más una creación social que técnica. La diseñé para un efecto social —para ayudar a que las personas trabajaran juntas— y no como un juguete técnico.
+      <span>— Tim Berners-Lee</span>
+    </div>
+
+    
+    <!-- Foto real de Tim Berners-Lee -->
+    <div class="photo-feature">
+      <img src="data:image/jpeg;base64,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" alt="Tim Berners-Lee en conferencia"/>
+      <div class="photo-caption">
+        <span class="cap-tag">Fotografía</span>
+        <p class="cap-title">Tim Berners-Lee en conferencia</p>
+        <p class="cap-text">El inventor de la World Wide Web durante una de sus numerosas conferencias internacionales, donde defiende una web abierta, libre y accesible para todos.</p>
+      </div>
+    </div>
+
+    <h2>La invención de la World Wide Web</h2>
+    <p>
+      En 1990, Berners-Lee desarrolló los tres pilares fundamentales que aún hoy sostienen la web: el lenguaje HTML para estructurar documentos, el protocolo HTTP para transferir información entre servidores y clientes, y el sistema de direcciones URL para localizar recursos en la red. El 6 de agosto de 1991 publicó el primer sitio web de la historia.
+    </p>
+    <p>
+      Una decisión crucial marcó su legado: nunca patentó su invención. Cedió la web al dominio público de forma gratuita, permitiendo que cualquier persona del mundo pudiera adoptarla, modificarla y construir sobre ella sin pagar royalties. Ese acto de generosidad intelectual es, quizás, su mayor contribución a la humanidad.
+    </p>
+
+    <!-- Timeline -->
+    <h2>Línea del tiempo</h2>
+    <div class="timeline">
+      <div class="tl-item">
+        <div class="tl-year">1955</div>
+        <div class="tl-desc"><strong>Nace en Londres.</strong> Sus padres son pioneros de la computación británica.</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-year">1976</div>
+        <div class="tl-desc"><strong>Se gradúa en Oxford</strong> con título en Física. Construye su primera computadora con chips TTL y una TV vieja.</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-year">1989</div>
+        <div class="tl-desc"><strong>Propone la World Wide Web</strong> al CERN como sistema de gestión de información para los investigadores del laboratorio.</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-year">1991</div>
+        <div class="tl-desc"><strong>Publica el primer sitio web</strong> de la historia en <em>info.cern.ch</em>. La web se abre al mundo de forma gratuita.</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-year">1994</div>
+        <div class="tl-desc"><strong>Funda el W3C</strong> (World Wide Web Consortium) en el MIT para estandarizar el desarrollo de la web.</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-year">2004</div>
+        <div class="tl-desc"><strong>Es nombrado Caballero</strong> por la Reina Isabel II de Inglaterra por sus servicios al desarrollo de internet.</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-year">2012</div>
+        <div class="tl-desc"><strong>Protagoniza los Juegos Olímpicos de Londres</strong>, apareciendo en la ceremonia inaugural con el mensaje: <em>"This is for everyone"</em>.</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-year">Hoy</div>
+        <div class="tl-desc"><strong>Continúa defendiendo una web abierta</strong>, libre y descentralizada a través de la iniciativa Solid y la Web Foundation.</div>
+      </div>
+    </div>
+
+    <h2>Su impacto en la Inteligencia Artificial</h2>
+    <p>
+      La web creada por Berners-Lee se convirtió en el mayor repositorio de datos de la historia humana. Sin esa inmensa fuente de información digital, el entrenamiento de los modelos de Inteligencia Artificial modernos —como los grandes modelos de lenguaje— habría sido imposible. En ese sentido, Berners-Lee es también, indirectamente, el padre de la IA contemporánea.
+    </p>
+
+    <!-- Datos clave -->
+    <div class="fact-grid">
+      <div class="fact-card">
+        <div class="fc-icon">🌍</div>
+        <div class="fc-label">Usuarios web actuales</div>
+        <div class="fc-value">+5,400 millones</div>
+      </div>
+      <div class="fact-card">
+        <div class="fc-icon">📄</div>
+        <div class="fc-label">Páginas indexadas</div>
+        <div class="fc-value">+5.6 billones</div>
+      </div>
+      <div class="fact-card">
+        <div class="fc-icon">🏆</div>
+        <div class="fc-label">Premio Turing</div>
+        <div class="fc-value">2016</div>
+      </div>
+      <div class="fact-card">
+        <div class="fc-icon">🔓</div>
+        <div class="fc-label">Patentes vendidas</div>
+        <div class="fc-value">Ninguna</div>
+      </div>
+    </div>
+
+    <h2>Conclusión</h2>
+    <p>
+      Tim Berners-Lee es mucho más que el inventor de una tecnología. Es el símbolo de que el conocimiento compartido tiene más valor que el conocimiento privatizado. Su decisión de regalar la web al mundo representa uno de los actos más altruistas de la historia de la ciencia. Hoy, gracias a él, millones de personas acceden a la información, se comunican y aprenden de forma libre.
+    </p>
+    <p>
+      En la era de la Inteligencia Artificial, su legado es más vigente que nunca: la web abierta que construyó es el cimiento sobre el que se entrenan los modelos que están transformando el mundo.
+    </p>
+
+  </article>
+
+  <!-- ░░ FOOTER ░░ -->
+  <footer>
+    <p><strong>Centro de Bachillerato Tecnológico Industrial y de Servicios 144</strong></p>
+    <p>
+      <span>Especialidad: <strong>Inteligencia Artificial</strong></span>
+      <span class="footer-divider">|</span>
+      <span>Alumno: <strong>Marco Antonio Carrascosa</strong></span>
+    </p>
+    <p style="margin-top:.4rem; opacity:.45; font-size:.7rem;">Cultura Digital 2 &mdash; Portafolio de Evidencias &mdash; Tarea 01</p>
+  </footer>
+
+</body>
+</html>

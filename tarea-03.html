@@ -1,0 +1,1271 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Guía HTML5 — Cultura Digital 2</title>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,700;0,9..144,900;1,9..144,300;1,9..144,700&family=DM+Sans:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --sky-dark:  #0b6e8a;
+      --sky-mid:   #1a9cbf;
+      --sky-light: #7fd8f0;
+      --sky-pale:  #d0f1fa;
+      --brown:     #805420;
+      --ink:       #0d1b22;
+      --ink-soft:  #334e5c;
+      --paper:     #f4f8fa;
+      --white:     #ffffff;
+      --border:    rgba(26,156,191,0.15);
+      --tag-html:  #e44d26;
+      --tag-css:   #1572b6;
+      --tag-js:    #f0db4f;
+      /* chapter colors */
+      --c1: #e44d26; --c2: #0ea5e9; --c3: #10b981;
+      --c4: #8b5cf6; --c5: #f59e0b; --c6: #ef4444;
+      --c7: #06b6d4; --c8: #ec4899;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--paper);
+      color: var(--ink);
+      display: grid;
+      grid-template-columns: 260px 1fr;
+      grid-template-rows: 52px 1fr auto;
+      grid-template-areas:
+        "topbar topbar"
+        "sidebar main"
+        "footer footer";
+      min-height: 100vh;
+    }
+
+    /* ── TOPBAR ─────────────────────────── */
+    .topbar {
+      grid-area: topbar;
+      position: sticky; top: 0; z-index: 300;
+      background: rgba(11,110,138,0.95);
+      backdrop-filter: blur(12px);
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 2rem;
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+    }
+    .back-btn {
+      display: inline-flex; align-items: center; gap: .4rem;
+      padding: .4rem 1rem; border-radius: 50px;
+      border: 1.5px solid rgba(255,255,255,0.4);
+      background: rgba(255,255,255,0.1);
+      color: #fff; font-size: .72rem; font-weight: 600;
+      letter-spacing: .07em; text-transform: uppercase;
+      text-decoration: none; cursor: pointer;
+      transition: background .2s, transform .15s;
+    }
+    .back-btn:hover { background: rgba(255,255,255,0.22); transform: translateX(-3px); }
+    .back-btn svg { width:13px; height:13px; fill:none; stroke:currentColor; stroke-width:2.5; stroke-linecap:round; stroke-linejoin:round; }
+    .topbar-center {
+      font-family: 'Fraunces', serif;
+      font-size: .9rem; font-weight: 700;
+      color: var(--sky-pale); letter-spacing: .02em;
+    }
+    .topbar-center span { color: var(--sky-light); font-style: italic; }
+    .topbar-tag {
+      font-size: .68rem; font-weight: 600; letter-spacing: .1em;
+      color: var(--sky-pale); background: rgba(255,255,255,0.12);
+      padding: .28rem .8rem; border-radius: 50px;
+    }
+
+    /* ── SIDEBAR ────────────────────────── */
+    .sidebar {
+      grid-area: sidebar;
+      position: sticky; top: 52px;
+      height: calc(100vh - 52px);
+      overflow-y: auto;
+      background: var(--ink);
+      padding: 1.8rem 0 2rem;
+      border-right: 1px solid rgba(255,255,255,0.06);
+      scrollbar-width: thin;
+      scrollbar-color: rgba(127,216,240,0.3) transparent;
+    }
+    .sidebar-title {
+      font-size: .6rem; font-weight: 700; letter-spacing: .25em;
+      text-transform: uppercase; color: rgba(255,255,255,0.3);
+      padding: 0 1.4rem 1rem;
+    }
+    .nav-chapter {
+      display: block; padding: .55rem 1.4rem;
+      font-size: .8rem; font-weight: 500; color: rgba(255,255,255,0.5);
+      text-decoration: none; border-left: 3px solid transparent;
+      transition: color .2s, border-color .2s, background .2s;
+      display: flex; align-items: center; gap: .6rem;
+    }
+    .nav-chapter:hover { color: #fff; background: rgba(255,255,255,0.04); }
+    .nav-chapter.active { color: #fff; background: rgba(26,156,191,0.12); }
+    .nav-chapter .nav-dot {
+      width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0;
+    }
+    .nav-chapter .nav-num {
+      font-size: .6rem; font-weight: 700; opacity: .4; min-width: 16px;
+    }
+    .nav-sep { height: 1px; background: rgba(255,255,255,0.06); margin: .8rem 1.4rem; }
+
+    /* progress bar */
+    .progress-wrap { padding: 1.2rem 1.4rem 0; }
+    .progress-label { font-size: .62rem; color: rgba(255,255,255,0.3); letter-spacing: .15em; text-transform: uppercase; margin-bottom: .5rem; display: flex; justify-content: space-between; }
+    .progress-bar { height: 4px; background: rgba(255,255,255,0.08); border-radius: 2px; overflow: hidden; }
+    .progress-fill { height: 100%; background: linear-gradient(90deg, var(--sky-mid), var(--sky-light)); border-radius: 2px; width: 0%; transition: width .4s ease; }
+
+    /* ── MAIN ───────────────────────────── */
+    main {
+      grid-area: main;
+      padding: 0;
+      overflow-x: hidden;
+    }
+
+    /* ── HERO ───────────────────────────── */
+    .hero {
+      background: var(--ink);
+      padding: 5rem 4rem 4rem;
+      position: relative; overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute; inset: 0;
+      background-image:
+        linear-gradient(rgba(127,216,240,0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(127,216,240,0.03) 1px, transparent 1px);
+      background-size: 40px 40px;
+    }
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: .5rem;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: .7rem; color: var(--tag-html);
+      border: 1px solid rgba(228,77,38,0.3);
+      border-radius: 50px; padding: .3rem 1rem;
+      margin-bottom: 1.4rem; position: relative; z-index: 1;
+      animation: fadeUp .6s ease both;
+    }
+    .hero-badge .pulse { width:6px; height:6px; border-radius:50%; background:var(--tag-html); animation:pulse 1.6s infinite; }
+    @keyframes pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:.4;transform:scale(1.3)} }
+
+    .hero h1 {
+      font-family: 'Fraunces', serif;
+      font-size: clamp(3rem, 7vw, 5.5rem);
+      font-weight: 900; color: #fff;
+      line-height: 1.02; letter-spacing: -.03em;
+      position: relative; z-index: 1;
+      animation: fadeUp .7s ease both .1s;
+    }
+    .hero h1 .html-tag { color: var(--tag-html); font-style: italic; }
+    .hero h1 .ver { color: var(--sky-light); font-size: .55em; vertical-align: super; font-weight: 300; }
+
+    .hero-sub {
+      margin-top: 1.2rem; max-width: 560px;
+      font-size: 1rem; color: rgba(255,255,255,0.45);
+      line-height: 1.75; position: relative; z-index: 1;
+      animation: fadeUp .7s ease both .2s;
+    }
+
+    .hero-stats {
+      display: flex; gap: 2.5rem; margin-top: 2.5rem;
+      position: relative; z-index: 1;
+      animation: fadeUp .7s ease both .3s;
+    }
+    .stat { text-align: left; }
+    .stat-num { font-family: 'Fraunces', serif; font-size: 2rem; font-weight: 900; color: #fff; line-height: 1; }
+    .stat-num span { font-size: 1rem; color: var(--sky-light); }
+    .stat-label { font-size: .68rem; color: rgba(255,255,255,.35); letter-spacing: .12em; text-transform: uppercase; margin-top: .2rem; }
+
+    /* ── CONTENT AREA ───────────────────── */
+    .content { padding: 3rem 4rem 5rem; max-width: 900px; }
+
+    /* chapter anchor */
+    .chapter {
+      margin-bottom: 4rem;
+      scroll-margin-top: 70px;
+    }
+
+    .chapter-header {
+      display: flex; align-items: center; gap: 1rem;
+      margin-bottom: 1.8rem;
+      padding-bottom: 1rem;
+      border-bottom: 2px solid var(--border);
+      position: relative;
+    }
+    .chapter-header::after {
+      content: '';
+      position: absolute; bottom: -2px; left: 0;
+      width: 60px; height: 2px;
+    }
+    .ch-num {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: .65rem; font-weight: 700;
+      color: var(--sky-mid); background: rgba(26,156,191,0.1);
+      border: 1px solid rgba(26,156,191,0.2);
+      padding: .3rem .7rem; border-radius: 50px;
+      flex-shrink: 0;
+    }
+    .ch-icon {
+      width: 42px; height: 42px; border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.3rem; flex-shrink: 0;
+    }
+    .ch-title { font-family: 'Fraunces', serif; font-size: 1.7rem; font-weight: 700; color: var(--ink); line-height: 1.1; }
+    .ch-sub { font-size: .82rem; color: var(--ink-soft); margin-top: .25rem; }
+
+    /* prose */
+    .prose p {
+      font-size: .95rem; color: var(--ink-soft); line-height: 1.85;
+      margin-bottom: 1.1rem;
+    }
+    .prose strong { color: var(--ink); font-weight: 600; }
+    .prose em { color: var(--sky-dark); font-style: italic; }
+
+    /* concept list */
+    .concept-list {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: .8rem; margin: 1.5rem 0;
+    }
+    .concept-item {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: .9rem 1.1rem;
+      display: flex; align-items: flex-start; gap: .7rem;
+      font-size: .83rem; color: var(--ink-soft);
+      box-shadow: 0 2px 8px rgba(0,0,0,.04);
+      transition: transform .2s, box-shadow .2s;
+    }
+    .concept-item:hover { transform: translateY(-2px); box-shadow: 0 6px 18px rgba(0,0,0,.08); }
+    .concept-icon { font-size: 1.1rem; flex-shrink: 0; margin-top: .05rem; }
+    .concept-item strong { display: block; color: var(--ink); margin-bottom: .15rem; font-size: .85rem; }
+
+    /* callout box */
+    .callout {
+      border-radius: 10px; padding: 1.1rem 1.4rem;
+      margin: 1.6rem 0; display: flex; gap: .9rem; align-items: flex-start;
+      font-size: .87rem; line-height: 1.7;
+    }
+    .callout-icon { font-size: 1.2rem; flex-shrink: 0; margin-top: .1rem; }
+    .callout.info    { background: rgba(14,165,233,.07);  border-left: 3px solid #0ea5e9; color: #0c4a6e; }
+    .callout.tip     { background: rgba(16,185,129,.07);  border-left: 3px solid #10b981; color: #064e3b; }
+    .callout.warn    { background: rgba(245,158,11,.08);  border-left: 3px solid #f59e0b; color: #78350f; }
+    .callout.html    { background: rgba(228,77,38,.06);   border-left: 3px solid var(--tag-html); color: #7c2d12; }
+    .callout strong  { font-weight: 700; }
+
+    /* code block */
+    .code-wrap {
+      margin: 1.5rem 0;
+      border-radius: 12px; overflow: hidden;
+      box-shadow: 0 4px 20px rgba(0,0,0,.12);
+    }
+    .code-header {
+      background: #1a1f2e;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: .55rem 1rem;
+    }
+    .code-dots { display:flex; gap:.35rem; }
+    .code-dots span { width:9px; height:9px; border-radius:50%; }
+    .code-dots .d1{background:#ff5f57} .code-dots .d2{background:#febc2e} .code-dots .d3{background:#28c840}
+    .code-file {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: .65rem; color: rgba(255,255,255,.35);
+      letter-spacing: .08em;
+    }
+    .code-copy {
+      font-size: .62rem; color: rgba(255,255,255,.3);
+      background: rgba(255,255,255,.06); border: none;
+      border-radius: 4px; padding: .25rem .6rem;
+      cursor: pointer; letter-spacing: .05em; font-family: 'DM Sans', sans-serif;
+      transition: color .2s, background .2s;
+    }
+    .code-copy:hover { color: #fff; background: rgba(255,255,255,.12); }
+    .code-body {
+      background: #0f1623;
+      padding: 1.1rem 1.3rem;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: .76rem; line-height: 1.7;
+      overflow-x: auto; white-space: pre;
+      counter-reset: line;
+    }
+    .code-line { display: flex; }
+    .code-line::before {
+      content: counter(line); counter-increment: line;
+      color: rgba(255,255,255,.15); min-width: 28px;
+      user-select: none; flex-shrink: 0;
+    }
+    .code-line-content { flex: 1; }
+
+    /* syntax */
+    .kw  { color: #c792ea; }
+    .fn  { color: #82aaff; }
+    .st  { color: #c3e88d; }
+    .cm  { color: #546e7a; font-style:italic; }
+    .nm  { color: #f78c6c; }
+    .tg  { color: #f07178; }
+    .at  { color: #ffcb6b; }
+    .vl  { color: #c3e88d; }
+    .ty  { color: #ffcb6b; }
+    .op  { color: #89ddff; }
+    .pl  { color: #eeffff; }
+    .cm2 { color: #637777; font-style: italic; }
+
+    /* LIVE PREVIEW */
+    .preview-wrap {
+      margin: 1.5rem 0;
+      border-radius: 12px; overflow: hidden;
+      border: 1px solid var(--border);
+      box-shadow: 0 4px 20px rgba(0,0,0,.07);
+    }
+    .preview-header {
+      background: var(--white);
+      border-bottom: 1px solid var(--border);
+      padding: .5rem 1rem;
+      display: flex; align-items: center; gap: .6rem;
+      font-size: .7rem; color: var(--ink-soft); font-weight: 600; letter-spacing: .06em;
+    }
+    .preview-header .ph-dot { width:7px; height:7px; border-radius:50%; background:#28c840; }
+    .preview-body {
+      background: #fff;
+      padding: 1.5rem 2rem;
+    }
+
+    /* tag anatomy */
+    .tag-anatomy {
+      background: var(--ink);
+      border-radius: 12px;
+      padding: 2rem;
+      margin: 1.5rem 0;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 1.1rem;
+      text-align: center;
+      position: relative; overflow: hidden;
+    }
+    .tag-anatomy::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: radial-gradient(circle at 50% 50%, rgba(26,156,191,.08) 0%, transparent 70%);
+    }
+    .tag-anatomy .ta-line { position: relative; z-index: 1; color: #eee; display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: .3rem; }
+    .ta-bracket  { color: #f07178; }
+    .ta-name     { color: #82aaff; }
+    .ta-attr     { color: #ffcb6b; }
+    .ta-val      { color: #c3e88d; }
+    .ta-content  { color: #eeffff; }
+    .ta-label {
+      display: block; margin-top: 2rem;
+      display: flex; justify-content: center; gap: 2rem; flex-wrap: wrap;
+    }
+    .ta-label-item {
+      text-align: center;
+      font-size: .65rem; letter-spacing: .1em; text-transform: uppercase;
+    }
+    .ta-label-item .lbl { display: block; color: rgba(255,255,255,.3); margin-top: .25rem; }
+    .ta-label-item .arr { font-size: 1rem; }
+
+    /* semantic layout diagram */
+    .sem-diagram {
+      display: grid;
+      grid-template-areas:
+        "header header"
+        "nav nav"
+        "main aside"
+        "footer footer";
+      grid-template-columns: 1fr 220px;
+      gap: 6px;
+      margin: 1.5rem 0;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: .72rem;
+    }
+    .sem-box {
+      border-radius: 6px; padding: .7rem 1rem;
+      display: flex; align-items: center; gap: .5rem;
+      font-weight: 600;
+    }
+    .sem-box .sb-tag { font-size: .65rem; opacity: .6; }
+    .sem-header  { grid-area: header;  background: rgba(228,77,38,.1);  border: 1px solid rgba(228,77,38,.3);  color: #b91c1c; }
+    .sem-nav     { grid-area: nav;     background: rgba(14,165,233,.08); border: 1px solid rgba(14,165,233,.25); color: #0c4a6e; }
+    .sem-main    { grid-area: main;    background: rgba(16,185,129,.08); border: 1px solid rgba(16,185,129,.25); color: #064e3b; }
+    .sem-aside   { grid-area: aside;   background: rgba(139,92,246,.08); border: 1px solid rgba(139,92,246,.25); color: #4c1d95; }
+    .sem-footer  { grid-area: footer;  background: rgba(107,114,128,.08);border: 1px solid rgba(107,114,128,.25);color: #374151; }
+
+    /* form preview */
+    .form-preview { font-family: 'DM Sans', sans-serif; }
+    .form-preview label { display: block; font-size: .82rem; font-weight: 600; color: var(--ink-soft); margin-bottom: .3rem; }
+    .form-preview input, .form-preview select, .form-preview textarea {
+      width: 100%; border: 1.5px solid #d1e9f0; border-radius: 6px;
+      padding: .55rem .85rem; font-family: inherit; font-size: .88rem;
+      color: var(--ink); outline: none; margin-bottom: 1rem;
+      transition: border-color .2s;
+    }
+    .form-preview input:focus, .form-preview select:focus, .form-preview textarea:focus {
+      border-color: var(--sky-mid);
+    }
+    .form-preview button {
+      background: var(--sky-dark); color: #fff; border: none;
+      border-radius: 6px; padding: .6rem 1.5rem;
+      font-family: inherit; font-size: .85rem; font-weight: 600;
+      cursor: pointer; transition: background .2s;
+    }
+    .form-preview button:hover { background: var(--sky-mid); }
+
+    /* media tags */
+    .media-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin: 1.5rem 0; }
+    .media-card {
+      background: var(--white); border: 1px solid var(--border);
+      border-radius: 10px; padding: 1.2rem; text-align: center;
+      box-shadow: 0 2px 8px rgba(0,0,0,.04);
+    }
+    .media-card .mc-icon { font-size: 2.2rem; margin-bottom: .5rem; }
+    .media-card .mc-tag  { font-family: 'JetBrains Mono', monospace; font-size: .7rem; color: var(--tag-html); font-weight: 700; }
+    .media-card .mc-desc { font-size: .78rem; color: var(--ink-soft); margin-top: .4rem; line-height: 1.5; }
+
+    /* table of attributes */
+    .attr-table { width: 100%; border-collapse: collapse; margin: 1.2rem 0; font-size: .83rem; }
+    .attr-table th {
+      background: var(--ink); color: var(--sky-pale);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: .68rem; letter-spacing: .12em; text-transform: uppercase;
+      padding: .7rem 1rem; text-align: left;
+    }
+    .attr-table td { padding: .7rem 1rem; border-bottom: 1px solid var(--border); color: var(--ink-soft); }
+    .attr-table tr:hover td { background: rgba(26,156,191,.04); }
+    .attr-table .a-name { font-family: 'JetBrains Mono', monospace; color: var(--tag-html); font-size: .78rem; font-weight: 500; }
+    .attr-table .a-val  { font-family: 'JetBrains Mono', monospace; color: var(--sky-dark); font-size: .75rem; }
+    .a-badge { display: inline-block; font-size: .6rem; font-weight: 700; letter-spacing: .08em; padding: .15rem .5rem; border-radius: 4px; text-transform: uppercase; }
+    .a-badge.req { background: rgba(228,77,38,.1); color: var(--tag-html); }
+    .a-badge.opt { background: rgba(14,165,233,.1); color: var(--sky-dark); }
+
+    /* chapter color accents */
+    .ch1 .ch-icon { background: rgba(228,77,38,.1);   color: var(--c1); }
+    .ch2 .ch-icon { background: rgba(14,165,233,.1);  color: var(--c2); }
+    .ch3 .ch-icon { background: rgba(16,185,129,.1);  color: var(--c3); }
+    .ch4 .ch-icon { background: rgba(139,92,246,.1);  color: var(--c4); }
+    .ch5 .ch-icon { background: rgba(245,158,11,.1);  color: var(--c5); }
+    .ch6 .ch-icon { background: rgba(239,68,68,.1);   color: var(--c6); }
+    .ch7 .ch-icon { background: rgba(6,182,212,.1);   color: var(--c7); }
+    .ch8 .ch-icon { background: rgba(236,72,153,.1);  color: var(--c8); }
+
+    .ch1 .chapter-header::after { background: var(--c1); }
+    .ch2 .chapter-header::after { background: var(--c2); }
+    .ch3 .chapter-header::after { background: var(--c3); }
+    .ch4 .chapter-header::after { background: var(--c4); }
+    .ch5 .chapter-header::after { background: var(--c5); }
+    .ch6 .chapter-header::after { background: var(--c6); }
+    .ch7 .chapter-header::after { background: var(--c7); }
+    .ch8 .chapter-header::after { background: var(--c8); }
+
+    /* sidebar nav dots */
+    .nd1{background:var(--c1)} .nd2{background:var(--c2)} .nd3{background:var(--c3)}
+    .nd4{background:var(--c4)} .nd5{background:var(--c5)} .nd6{background:var(--c6)}
+    .nd7{background:var(--c7)} .nd8{background:var(--c8)}
+
+    /* ── FOOTER ─────────────────────────── */
+    footer {
+      grid-area: footer;
+      background: linear-gradient(135deg, var(--sky-dark), #062f3d);
+      color: var(--sky-pale); text-align: center;
+      padding: 2rem 1.5rem; font-size: .8rem; line-height: 2;
+    }
+    footer strong { color: #fff; }
+    footer .sep { display: inline-block; margin: 0 .6rem; opacity: .4; }
+
+    /* animations */
+    @keyframes fadeUp { from{opacity:0;transform:translateY(18px)} to{opacity:1;transform:translateY(0)} }
+
+    /* responsive */
+    @media(max-width:900px){
+      body { grid-template-columns: 1fr; grid-template-areas: "topbar" "main" "footer"; }
+      .sidebar { display: none; }
+      .content { padding: 2rem 1.5rem 4rem; }
+      .hero { padding: 3rem 1.5rem 2.5rem; }
+      .media-grid { grid-template-columns: 1fr; }
+      .sem-diagram { grid-template-columns: 1fr; grid-template-areas: "header" "nav" "main" "aside" "footer"; }
+      .sem-aside { grid-area: aside; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ░░ TOPBAR ░░ -->
+<nav class="topbar">
+  <a class="back-btn" href="portafolio.html" onclick="history.back();return false;">
+    <svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg>
+    Volver atrás
+  </a>
+  <span class="topbar-center">Guía <span>HTML5</span></span>
+  <span class="topbar-tag">Tarea 03</span>
+</nav>
+
+<!-- ░░ SIDEBAR ░░ -->
+<aside class="sidebar">
+  <div class="sidebar-title">Contenido</div>
+
+  <a class="nav-chapter active" href="#ch1">
+    <span class="nav-dot nd1"></span>
+    <span class="nav-num">01</span>
+    ¿Qué es HTML5?
+  </a>
+  <a class="nav-chapter" href="#ch2">
+    <span class="nav-dot nd2"></span>
+    <span class="nav-num">02</span>
+    Estructura base
+  </a>
+  <a class="nav-chapter" href="#ch3">
+    <span class="nav-dot nd3"></span>
+    <span class="nav-num">03</span>
+    Etiquetas semánticas
+  </a>
+  <a class="nav-chapter" href="#ch4">
+    <span class="nav-dot nd4"></span>
+    <span class="nav-num">04</span>
+    Texto y tipografía
+  </a>
+  <a class="nav-chapter" href="#ch5">
+    <span class="nav-dot nd5"></span>
+    <span class="nav-num">05</span>
+    Listas y tablas
+  </a>
+  <a class="nav-chapter" href="#ch6">
+    <span class="nav-dot nd6"></span>
+    <span class="nav-num">06</span>
+    Formularios
+  </a>
+  <a class="nav-chapter" href="#ch7">
+    <span class="nav-dot nd7"></span>
+    <span class="nav-num">07</span>
+    Multimedia
+  </a>
+  <a class="nav-chapter" href="#ch8">
+    <span class="nav-dot nd8"></span>
+    <span class="nav-num">08</span>
+    Links, imágenes &amp; más
+  </a>
+
+  <div class="nav-sep"></div>
+  <div class="progress-wrap">
+    <div class="progress-label">
+      <span>Progreso</span>
+      <span id="pct">0%</span>
+    </div>
+    <div class="progress-bar">
+      <div class="progress-fill" id="prog"></div>
+    </div>
+  </div>
+</aside>
+
+<!-- ░░ MAIN ░░ -->
+<main>
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="hero-badge">
+      <span class="pulse"></span>
+      Guía de Aprendizaje · Cultura Digital 2
+    </div>
+    <h1>
+      <span class="html-tag">&lt;</span>HTML<span class="html-tag">&gt;</span><span class="ver">5</span>
+    </h1>
+    <p class="hero-sub">
+      Aprende desde cero el lenguaje de marcado que estructura toda la web. Esta guía cubre la sintaxis, etiquetas semánticas, formularios, multimedia y las buenas prácticas que todo desarrollador debe conocer.
+    </p>
+    <div class="hero-stats">
+      <div class="stat">
+        <div class="stat-num">8<span> caps</span></div>
+        <div class="stat-label">Capítulos</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">30<span>+</span></div>
+        <div class="stat-label">Etiquetas</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">20<span>+</span></div>
+        <div class="stat-label">Ejemplos</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">1993<span></span></div>
+        <div class="stat-label">Año origen</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CONTENT -->
+  <div class="content">
+
+    <!-- ═══ CAP 1 ═══ -->
+    <section class="chapter ch1" id="ch1">
+      <div class="chapter-header">
+        <span class="ch-num">01</span>
+        <div class="ch-icon">🌐</div>
+        <div>
+          <div class="ch-title">¿Qué es HTML5?</div>
+          <div class="ch-sub">Historia, concepto y por qué aprenderlo</div>
+        </div>
+      </div>
+      <div class="prose">
+        <p>
+          <strong>HTML</strong> significa <em>HyperText Markup Language</em> (Lenguaje de Marcado de Hipertexto). No es un lenguaje de programación —no tiene lógica ni variables— sino un <strong>lenguaje de marcado</strong> que le indica al navegador cómo estructurar y mostrar el contenido de una página web.
+        </p>
+        <p>
+          Fue inventado por <strong>Tim Berners-Lee</strong> en 1991 y ha evolucionado hasta su versión actual, <strong>HTML5</strong>, estandarizada por el W3C en 2014. Esta versión trajo soporte nativo para video, audio, canvas, geolocalización y muchas APIs modernas sin necesidad de plugins externos.
+        </p>
+      </div>
+
+      <div class="concept-list">
+        <div class="concept-item">
+          <span class="concept-icon">📄</span>
+          <div><strong>Lenguaje de marcado</strong> Define estructura, no estilos ni lógica.</div>
+        </div>
+        <div class="concept-item">
+          <span class="concept-icon">🔖</span>
+          <div><strong>Basado en etiquetas</strong> Cada elemento se encierra en &lt;tags&gt;.</div>
+        </div>
+        <div class="concept-item">
+          <span class="concept-icon">🌍</span>
+          <div><strong>Universal</strong> Todo navegador puede interpretarlo nativamente.</div>
+        </div>
+        <div class="concept-item">
+          <span class="concept-icon">⚡</span>
+          <div><strong>HTML5</strong> Añade audio, video, canvas y APIs sin plugins.</div>
+        </div>
+        <div class="concept-item">
+          <span class="concept-icon">♿</span>
+          <div><strong>Accesible</strong> Etiquetas semánticas mejoran la accesibilidad.</div>
+        </div>
+        <div class="concept-item">
+          <span class="concept-icon">🔍</span>
+          <div><strong>SEO-friendly</strong> Los motores de búsqueda leen el HTML directamente.</div>
+        </div>
+      </div>
+
+      <div class="callout info">
+        <span class="callout-icon">💡</span>
+        <div><strong>Analogía:</strong> Si una página web fuera una casa, el HTML sería la estructura: paredes, puertas y ventanas. El CSS sería la pintura y decoración. Y JavaScript sería la electricidad e instalaciones que la hacen funcionar.</div>
+      </div>
+
+      <!-- Anatomía de una etiqueta -->
+      <div class="tag-anatomy">
+        <div class="ta-line">
+          <span class="ta-bracket">&lt;</span>
+          <span class="ta-name">a</span>
+          <span>&nbsp;</span>
+          <span class="ta-attr">href</span>
+          <span class="ta-bracket">=</span>
+          <span class="ta-val">"https://ejemplo.com"</span>
+          <span>&nbsp;</span>
+          <span class="ta-attr">target</span>
+          <span class="ta-bracket">=</span>
+          <span class="ta-val">"_blank"</span>
+          <span class="ta-bracket">&gt;</span>
+          <span class="ta-content">Visita el sitio</span>
+          <span class="ta-bracket">&lt;/</span>
+          <span class="ta-name">a</span>
+          <span class="ta-bracket">&gt;</span>
+        </div>
+        <div class="ta-label">
+          <div class="ta-label-item">
+            <span class="arr" style="color:#f07178">↑</span>
+            <span class="lbl" style="color:#f07178">Etiqueta de apertura</span>
+          </div>
+          <div class="ta-label-item">
+            <span class="arr" style="color:#ffcb6b">↑</span>
+            <span class="lbl" style="color:#ffcb6b">Atributos</span>
+          </div>
+          <div class="ta-label-item">
+            <span class="arr" style="color:#c3e88d">↑</span>
+            <span class="lbl" style="color:#c3e88d">Valores</span>
+          </div>
+          <div class="ta-label-item">
+            <span class="arr" style="color:#eeffff">↑</span>
+            <span class="lbl" style="color:#eeffff">Contenido</span>
+          </div>
+          <div class="ta-label-item">
+            <span class="arr" style="color:#f07178">↑</span>
+            <span class="lbl" style="color:#f07178">Etiqueta de cierre</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══ CAP 2 ═══ -->
+    <section class="chapter ch2" id="ch2">
+      <div class="chapter-header">
+        <span class="ch-num">02</span>
+        <div class="ch-icon">🏗️</div>
+        <div>
+          <div class="ch-title">Estructura base de un documento</div>
+          <div class="ch-sub">El esqueleto que toda página HTML debe tener</div>
+        </div>
+      </div>
+      <div class="prose">
+        <p>
+          Todo documento HTML5 válido comienza con <strong>&lt;!DOCTYPE html&gt;</strong> —que no es una etiqueta sino una declaración— seguido de la etiqueta raíz <strong>&lt;html&gt;</strong> que contiene dos secciones obligatorias: <strong>&lt;head&gt;</strong> y <strong>&lt;body&gt;</strong>.
+        </p>
+      </div>
+
+      <div class="code-wrap">
+        <div class="code-header">
+          <div class="code-dots"><span class="d1"></span><span class="d2"></span><span class="d3"></span></div>
+          <span class="code-file">index.html</span>
+          <button class="code-copy" onclick="copyCode(this)">copiar</button>
+        </div>
+        <div class="code-body"><div class="code-line"><span class="code-line-content"><span class="cm2">&lt;!-- Declaración del tipo de documento --&gt;</span></span></div>
+<div class="code-line"><span class="code-line-content"><span class="op">&lt;!</span><span class="kw">DOCTYPE</span> <span class="pl">html</span><span class="op">&gt;</span></span></div>
+<div class="code-line"><span class="code-line-content"></span></div>
+<div class="code-line"><span class="code-line-content"><span class="cm2">&lt;!-- Elemento raíz con idioma definido --&gt;</span></span></div>
+<div class="code-line"><span class="code-line-content"><span class="tg">&lt;html</span> <span class="at">lang</span><span class="op">=</span><span class="vl">"es"</span><span class="tg">&gt;</span></span></div>
+<div class="code-line"><span class="code-line-content"></span></div>
+<div class="code-line"><span class="code-line-content">  <span class="cm2">&lt;!-- HEAD: metadatos, no se muestra en pantalla --&gt;</span></span></div>
+<div class="code-line"><span class="code-line-content">  <span class="tg">&lt;head&gt;</span></span></div>
+<div class="code-line"><span class="code-line-content">    <span class="tg">&lt;meta</span> <span class="at">charset</span><span class="op">=</span><span class="vl">"UTF-8"</span><span class="tg">/&gt;</span></span></div>
+<div class="code-line"><span class="code-line-content">    <span class="tg">&lt;meta</span> <span class="at">name</span><span class="op">=</span><span class="vl">"viewport"</span> <span class="at">content</span><span class="op">=</span><span class="vl">"width=device-width, initial-scale=1.0"</span><span class="tg">/&gt;</span></span></div>
+<div class="code-line"><span class="code-line-content">    <span class="tg">&lt;meta</span> <span class="at">name</span><span class="op">=</span><span class="vl">"description"</span> <span class="at">content</span><span class="op">=</span><span class="vl">"Mi primera página web"</span><span class="tg">/&gt;</span></span></div>
+<div class="code-line"><span class="code-line-content">    <span class="tg">&lt;title&gt;</span><span class="pl">Mi Primera Página</span><span class="tg">&lt;/title&gt;</span></span></div>
+<div class="code-line"><span class="code-line-content">    <span class="tg">&lt;link</span> <span class="at">rel</span><span class="op">=</span><span class="vl">"stylesheet"</span> <span class="at">href</span><span class="op">=</span><span class="vl">"estilos.css"</span><span class="tg">/&gt;</span></span></div>
+<div class="code-line"><span class="code-line-content">  <span class="tg">&lt;/head&gt;</span></span></div>
+<div class="code-line"><span class="code-line-content"></span></div>
+<div class="code-line"><span class="code-line-content">  <span class="cm2">&lt;!-- BODY: contenido visible para el usuario --&gt;</span></span></div>
+<div class="code-line"><span class="code-line-content">  <span class="tg">&lt;body&gt;</span></span></div>
+<div class="code-line"><span class="code-line-content">    <span class="tg">&lt;h1&gt;</span><span class="pl">¡Hola Mundo!</span><span class="tg">&lt;/h1&gt;</span></span></div>
+<div class="code-line"><span class="code-line-content">    <span class="tg">&lt;p&gt;</span><span class="pl">Esta es mi primera página web.</span><span class="tg">&lt;/p&gt;</span></span></div>
+<div class="code-line"><span class="code-line-content">    <span class="tg">&lt;script</span> <span class="at">src</span><span class="op">=</span><span class="vl">"app.js"</span><span class="tg">&gt;&lt;/script&gt;</span></span></div>
+<div class="code-line"><span class="code-line-content">  <span class="tg">&lt;/body&gt;</span></span></div>
+<div class="code-line"><span class="code-line-content"></span></div>
+<div class="code-line"><span class="code-line-content"><span class="tg">&lt;/html&gt;</span></span></div></div>
+      </div>
+
+      <table class="attr-table">
+        <thead><tr><th>Etiqueta / Meta</th><th>Propósito</th><th>Obligatorio</th></tr></thead>
+        <tbody>
+          <tr><td class="a-name">&lt;!DOCTYPE html&gt;</td><td>Indica que el documento usa HTML5</td><td><span class="a-badge req">Sí</span></td></tr>
+          <tr><td class="a-name">&lt;html lang=""&gt;</td><td>Elemento raíz; <code>lang</code> define el idioma para accesibilidad y SEO</td><td><span class="a-badge req">Sí</span></td></tr>
+          <tr><td class="a-name">&lt;head&gt;</td><td>Contenedor de metadatos, estilos y scripts</td><td><span class="a-badge req">Sí</span></td></tr>
+          <tr><td class="a-name">&lt;meta charset&gt;</td><td>Define la codificación de caracteres (UTF-8 soporta español)</td><td><span class="a-badge req">Sí</span></td></tr>
+          <tr><td class="a-name">&lt;meta viewport&gt;</td><td>Hace la página responsive en móviles</td><td><span class="a-badge req">Sí</span></td></tr>
+          <tr><td class="a-name">&lt;title&gt;</td><td>Texto que aparece en la pestaña del navegador y en SEO</td><td><span class="a-badge req">Sí</span></td></tr>
+          <tr><td class="a-name">&lt;link&gt;</td><td>Enlaza archivos externos como CSS</td><td><span class="a-badge opt">Opcional</span></td></tr>
+          <tr><td class="a-name">&lt;script&gt;</td><td>Enlaza o incluye código JavaScript</td><td><span class="a-badge opt">Opcional</span></td></tr>
+          <tr><td class="a-name">&lt;body&gt;</td><td>Contiene todo el contenido visible</td><td><span class="a-badge req">Sí</span></td></tr>
+        </tbody>
+      </table>
+
+      <div class="callout tip">
+        <span class="callout-icon">✅</span>
+        <div><strong>Buena práctica:</strong> Coloca el <code>&lt;script&gt;</code> siempre al final del <code>&lt;body&gt;</code> (antes de <code>&lt;/body&gt;</code>) para que el navegador cargue el contenido HTML antes de ejecutar JavaScript, mejorando la velocidad percibida.</div>
+      </div>
+    </section>
+
+    <!-- ═══ CAP 3 ═══ -->
+    <section class="chapter ch3" id="ch3">
+      <div class="chapter-header">
+        <span class="ch-num">03</span>
+        <div class="ch-icon">🧩</div>
+        <div>
+          <div class="ch-title">Etiquetas semánticas</div>
+          <div class="ch-sub">Dale significado a tu estructura con HTML5</div>
+        </div>
+      </div>
+      <div class="prose">
+        <p>
+          Antes de HTML5 todo se hacía con <strong>&lt;div&gt;</strong> y <strong>&lt;span&gt;</strong>, lo cual era perfectamente funcional pero sin significado. HTML5 introdujo etiquetas <em>semánticas</em>: etiquetas cuyo nombre describe el propósito del contenido que encierran, lo que ayuda a los motores de búsqueda, lectores de pantalla y otros desarrolladores.
+        </p>
+      </div>
+
+      <!-- Diagrama semántico -->
+      <div class="sem-diagram">
+        <div class="sem-box sem-header"><span class="sb-tag">&lt;header&gt;</span> 🏷️ Encabezado principal, logo y navegación global</div>
+        <div class="sem-box sem-nav"><span class="sb-tag">&lt;nav&gt;</span> 🔗 Menú de navegación principal</div>
+        <div class="sem-box sem-main"><span class="sb-tag">&lt;main&gt;</span> 📄 Contenido principal único de la página</div>
+        <div class="sem-box sem-aside"><span class="sb-tag">&lt;aside&gt;</span> 📌 Barra lateral, widgets</div>
+        <div class="sem-box sem-footer"><span class="sb-tag">&lt;footer&gt;</span> 🔻 Pie de página, créditos, links legales</div>
+      </div>
+
+      <div class="code-wrap">
+        <div class="code-header">
+          <div class="code-dots"><span class="d1"></span><span class="d2"></span><span class="d3"></span></div>
+          <span class="code-file">layout-semantico.html</span>
+          <button class="code-copy" onclick="copyCode(this)">copiar</button>
+        </div>
+        <div class="code-body"><div class="code-line"><span class="code-line-content"><span class="tg">&lt;body&gt;</span></span></div>
+<div class="code-line"><span class="code-line-content">  <span class="tg">&lt;header&gt;</span></span></div>
+<div class="code-line"><span class="code-line-content">    <span class="tg">&lt;h1&gt;</span><span class="pl">Logo del sitio</span><span class="tg">&lt;/h1&gt;</span></span></div>
+<div class="code-line"><span class="code-line-content">    <span class="tg">&lt;nav&gt;</span></span></div>
+<div class="code-line"><span class="code-line-content">      <span class="tg">&lt;a</span> <span class="at">href</span><span class="op">=</span><span class="vl">"/"</span><span class="tg">&gt;</span><span class="pl">Inicio</span><span class="tg">&lt;/a&gt;</span></span></div>
+<div class="code-line"><span class="code-line-content">      <span class="tg">&lt;a</span> <span class="at">href</span><span class="op">=</span><span class="vl">"/nosotros"</span><span class="tg">&gt;</span><span class="pl">Nosotros</span><span class="tg">&lt;/a&gt;</span></span></div>
+<div class="code-line"><span class="code-line-content">    <span class="tg">&lt;/nav&gt;</span></span></div>
+<div class="code-line"><span class="code-line-content">  <span class="tg">&lt;/header&gt;</span></span></div>
+<div class="code-line"><span class="code-line-content"></span></div>
+<div class="code-line"><span class="code-line-content">  <span class="tg">&lt;main&gt;</span></span></div>
+<div class="code-line"><span class="code-line-content">    <span class="tg">&lt;article&gt;</span></span></div>
+<div class="code-line"><span class="code-line-content">      <span class="tg">&lt;h2&gt;</span><span class="pl">Título del artículo</span><span class="tg">&lt;/h2&gt;</span></span></div>
+<div class="code-line"><span class="code-line-content">      <span class="tg">&lt;section&gt;</span></span></div>
+<div class="code-line"><span class="code-line-content">        <span class="tg">&lt;h3&gt;</span><span class="pl">Sección del artículo</span><span class="tg">&lt;/h3&gt;</span></span></div>
+<div class="code-line"><span class="code-line-content">        <span class="tg">&lt;p&gt;</span><span class="pl">Contenido de la sección…</span><span class="tg">&lt;/p&gt;</span></span></div>
+<div class="code-line"><span class="code-line-content">      <span class="tg">&lt;/section&gt;</span></span></div>
+<div class="code-line"><span class="code-line-content">    <span class="tg">&lt;/article&gt;</span></span></div>
+<div class="code-line"><span class="code-line-content">    <span class="tg">&lt;aside&gt;</span><span class="tg">&lt;p&gt;</span><span class="pl">Contenido relacionado</span><span class="tg">&lt;/p&gt;&lt;/aside&gt;</span></span></div>
+<div class="code-line"><span class="code-line-content">  <span class="tg">&lt;/main&gt;</span></span></div>
+<div class="code-line"><span class="code-line-content"></span></div>
+<div class="code-line"><span class="code-line-content">  <span class="tg">&lt;footer&gt;</span></span></div>
+<div class="code-line"><span class="code-line-content">    <span class="tg">&lt;p&gt;</span><span class="pl">&amp;copy; 2025 Mi Sitio Web</span><span class="tg">&lt;/p&gt;</span></span></div>
+<div class="code-line"><span class="code-line-content">  <span class="tg">&lt;/footer&gt;</span></span></div>
+<div class="code-line"><span class="code-line-content"><span class="tg">&lt;/body&gt;</span></span></div></div>
+      </div>
+
+      <div class="callout warn">
+        <span class="callout-icon">⚠️</span>
+        <div><strong>Diferencia clave:</strong> <code>&lt;article&gt;</code> es contenido independiente que tiene sentido por sí solo (una noticia, un post). <code>&lt;section&gt;</code> es una parte temática de algo más grande. No son intercambiables.</div>
+      </div>
+    </section>
+
+    <!-- ═══ CAP 4 ═══ -->
+    <section class="chapter ch4" id="ch4">
+      <div class="chapter-header">
+        <span class="ch-num">04</span>
+        <div class="ch-icon">✍️</div>
+        <div>
+          <div class="ch-title">Texto y tipografía</div>
+          <div class="ch-sub">Encabezados, párrafos y formato de texto</div>
+        </div>
+      </div>
+      <div class="prose">
+        <p>HTML ofrece 6 niveles de encabezados (<strong>h1–h6</strong>) y múltiples etiquetas para dar formato al texto. El <strong>h1</strong> debe usarse una sola vez por página y representa el tema principal. Los demás ayudan a crear jerarquía de información.</p>
+      </div>
+
+      <div class="code-wrap">
+        <div class="code-header">
+          <div class="code-dots"><span class="d1"></span><span class="d2"></span><span class="d3"></span></div>
+          <span class="code-file">texto.html</span>
+          <button class="code-copy" onclick="copyCode(this)">copiar</button>
+        </div>
+        <div class="code-body"><div class="code-line"><span class="code-line-content"><span class="cm2">&lt;!-- Jerarquía de encabezados --&gt;</span></span></div>
+<div class="code-line"><span class="code-line-content"><span class="tg">&lt;h1&gt;</span><span class="pl">Título principal (solo 1 por página)</span><span class="tg">&lt;/h1&gt;</span></span></div>
+<div class="code-line"><span class="code-line-content"><span class="tg">&lt;h2&gt;</span><span class="pl">Subtítulo de sección</span><span class="tg">&lt;/h2&gt;</span></span></div>
+<div class="code-line"><span class="code-line-content"><span class="tg">&lt;h3&gt;</span><span class="pl">Sub-subtítulo</span><span class="tg">&lt;/h3&gt;</span></span></div>
+<div class="code-line"><span class="code-line-content"><span class="tg">&lt;h4&gt;</span><span class="pl">Hasta h6 para niveles más profundos</span><span class="tg">&lt;/h4&gt;</span></span></div>
+<div class="code-line"><span class="code-line-content"></span></div>
+<div class="code-line"><span class="code-line-content"><span class="cm2">&lt;!-- Párrafo y formato --&gt;</span></span></div>
+<div class="code-line"><span class="code-line-content"><span class="tg">&lt;p&gt;</span></span></div>
+<div class="code-line"><span class="code-line-content">  Texto normal con <span class="tg">&lt;strong&gt;</span><span class="pl">negrita importante</span><span class="tg">&lt;/strong&gt;</span>,</span></div>
+<div class="code-line"><span class="code-line-content">  <span class="tg">&lt;em&gt;</span><span class="pl">cursiva enfatizada</span><span class="tg">&lt;/em&gt;</span>,</span></div>
+<div class="code-line"><span class="code-line-content">  <span class="tg">&lt;mark&gt;</span><span class="pl">texto resaltado</span><span class="tg">&lt;/mark&gt;</span> y</span></div>
+<div class="code-line"><span class="code-line-content">  <span class="tg">&lt;code&gt;</span><span class="pl">codigo_inline()</span><span class="tg">&lt;/code&gt;</span>.</span></div>
+<div class="code-line"><span class="code-line-content"><span class="tg">&lt;/p&gt;</span></span></div>
+<div class="code-line"><span class="code-line-content"></span></div>
+<div class="code-line"><span class="code-line-content"><span class="tg">&lt;p&gt;</span><span class="pl">Fórmula: H</span><span class="tg">&lt;sub&gt;</span><span class="pl">2</span><span class="tg">&lt;/sub&gt;</span><span class="pl">O y E=mc</span><span class="tg">&lt;sup&gt;</span><span class="pl">2</span><span class="tg">&lt;/sup&gt;&lt;/p&gt;</span></span></div>
+<div class="code-line"><span class="code-line-content"></span></div>
+<div class="code-line"><span class="code-line-content"><span class="tg">&lt;blockquote&gt;</span></span></div>
+<div class="code-line"><span class="code-line-content">  <span class="pl">"La web es para todos." — Tim Berners-Lee</span></span></div>
+<div class="code-line"><span class="code-line-content"><span class="tg">&lt;/blockquote&gt;</span></span></div>
+<div class="code-line"><span class="code-line-content"></span></div>
+<div class="code-line"><span class="code-line-content"><span class="tg">&lt;hr/&gt;</span> <span class="cm2">&lt;!-- línea divisoria --&gt;</span></span></div>
+<div class="code-line"><span class="code-line-content"><span class="tg">&lt;br/&gt;</span> <span class="cm2">&lt;!-- salto de línea --&gt;</span></span></div></div>
+      </div>
+
+      <!-- Vista previa -->
+      <div class="preview-wrap">
+        <div class="preview-header"><span class="ph-dot"></span> Vista previa en navegador</div>
+        <div class="preview-body">
+          <h1 style="font-size:1.6rem;font-weight:800;margin-bottom:.3rem;">Título H1</h1>
+          <h2 style="font-size:1.2rem;font-weight:700;color:#444;margin-bottom:.3rem;">Subtítulo H2</h2>
+          <h3 style="font-size:1rem;font-weight:600;color:#666;margin-bottom:.8rem;">Sub-subtítulo H3</h3>
+          <p style="margin-bottom:.8rem;line-height:1.7;">Texto normal con <strong>negrita importante</strong>, <em>cursiva enfatizada</em>, <mark style="background:#fef08a;padding:0 3px;">texto resaltado</mark> y <code style="background:#f1f5f9;padding:2px 6px;border-radius:4px;font-family:monospace;font-size:.85em;">codigo_inline()</code>.</p>
+          <p style="margin-bottom:.8rem;">Fórmula: H<sub>2</sub>O y E=mc<sup>2</sup></p>
+          <blockquote style="border-left:3px solid #1a9cbf;padding-left:1rem;color:#555;font-style:italic;">"La web es para todos." — Tim Berners-Lee</blockquote>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══ CAP 5 ═══ -->
+    <section class="chapter ch5" id="ch5">
+      <div class="chapter-header">
+        <span class="ch-num">05</span>
+        <div class="ch-icon">📋</div>
+        <div>
+          <div class="ch-title">Listas y tablas</div>
+          <div class="ch-sub">Organizar datos e información en HTML</div>
+        </div>
+      </div>
+      <div class="prose">
+        <p>Las listas son uno de los elementos más usados en HTML. Existen tres tipos: <strong>ordenadas</strong> (numeradas), <strong>no ordenadas</strong> (con viñetas) y <strong>de definición</strong>. Las tablas sirven para mostrar datos tabulares, nunca para crear layouts.</p>
+      </div>
+
+      <div class="code-wrap">
+        <div class="code-header">
+          <div class="code-dots"><span class="d1"></span><span class="d2"></span><span class="d3"></span></div>
+          <span class="code-file">listas-tablas.html</span>
+          <button class="code-copy" onclick="copyCode(this)">copiar</button>
+        </div>
+        <div class="code-body"><div class="code-line"><span class="code-line-content"><span class="cm2">&lt;!-- Lista NO ordenada --&gt;</span></span></div>
+<div class="code-line"><span class="code-line-content"><span class="tg">&lt;ul&gt;</span></span></div>
+<div class="code-line"><span class="code-line-content">  <span class="tg">&lt;li&gt;</span><span class="pl">HTML</span><span class="tg">&lt;/li&gt;</span></span></div>
+<div class="code-line"><span class="code-line-content">  <span class="tg">&lt;li&gt;</span><span class="pl">CSS</span><span class="tg">&lt;/li&gt;</span></span></div>
+<div class="code-line"><span class="code-line-content">  <span class="tg">&lt;li&gt;</span><span class="pl">JavaScript</span><span class="tg">&lt;/li&gt;</span></span></div>
+<div class="code-line"><span class="code-line-content"><span class="tg">&lt;/ul&gt;</span></span></div>
+<div class="code-line"><span class="code-line-content"></span></div>
+<div class="code-line"><span class="code-line-content"><span class="cm2">&lt;!-- Lista ordenada --&gt;</span></span></div>
+<div class="code-line"><span class="code-line-content"><span class="tg">&lt;ol&gt;</span></span></div>
+<div class="code-line"><span class="code-line-content">  <span class="tg">&lt;li&gt;</span><span class="pl">Aprender HTML</span><span class="tg">&lt;/li&gt;</span></span></div>
+<div class="code-line"><span class="code-line-content">  <span class="tg">&lt;li&gt;</span><span class="pl">Aprender CSS</span><span class="tg">&lt;/li&gt;</span></span></div>
+<div class="code-line"><span class="code-line-content">  <span class="tg">&lt;li&gt;</span><span class="pl">Crear proyectos</span><span class="tg">&lt;/li&gt;</span></span></div>
+<div class="code-line"><span class="code-line-content"><span class="tg">&lt;/ol&gt;</span></span></div>
+<div class="code-line"><span class="code-line-content"></span></div>
+<div class="code-line"><span class="code-line-content"><span class="cm2">&lt;!-- Tabla de calificaciones --&gt;</span></span></div>
+<div class="code-line"><span class="code-line-content"><span class="tg">&lt;table&gt;</span></span></div>
+<div class="code-line"><span class="code-line-content">  <span class="tg">&lt;thead&gt;</span></span></div>
+<div class="code-line"><span class="code-line-content">    <span class="tg">&lt;tr&gt;</span></span></div>
+<div class="code-line"><span class="code-line-content">      <span class="tg">&lt;th&gt;</span><span class="pl">Alumno</span><span class="tg">&lt;/th&gt;</span></span></div>
+<div class="code-line"><span class="code-line-content">      <span class="tg">&lt;th&gt;</span><span class="pl">Materia</span><span class="tg">&lt;/th&gt;</span></span></div>
+<div class="code-line"><span class="code-line-content">      <span class="tg">&lt;th&gt;</span><span class="pl">Calificación</span><span class="tg">&lt;/th&gt;</span></span></div>
+<div class="code-line"><span class="code-line-content">    <span class="tg">&lt;/tr&gt;</span></span></div>
+<div class="code-line"><span class="code-line-content">  <span class="tg">&lt;/thead&gt;</span></span></div>
+<div class="code-line"><span class="code-line-content">  <span class="tg">&lt;tbody&gt;</span></span></div>
+<div class="code-line"><span class="code-line-content">    <span class="tg">&lt;tr&gt;</span></span></div>
+<div class="code-line"><span class="code-line-content">      <span class="tg">&lt;td&gt;</span><span class="pl">Marco A.</span><span class="tg">&lt;/td&gt;</span></span></div>
+<div class="code-line"><span class="code-line-content">      <span class="tg">&lt;td&gt;</span><span class="pl">Cultura Digital</span><span class="tg">&lt;/td&gt;</span></span></div>
+<div class="code-line"><span class="code-line-content">      <span class="tg">&lt;td&gt;</span><span class="pl">10</span><span class="tg">&lt;/td&gt;</span></span></div>
+<div class="code-line"><span class="code-line-content">    <span class="tg">&lt;/tr&gt;</span></span></div>
+<div class="code-line"><span class="code-line-content">  <span class="tg">&lt;/tbody&gt;</span></span></div>
+<div class="code-line"><span class="code-line-content"><span class="tg">&lt;/table&gt;</span></span></div></div>
+      </div>
+
+      <div class="preview-wrap">
+        <div class="preview-header"><span class="ph-dot"></span> Vista previa en navegador</div>
+        <div class="preview-body" style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:1.5rem;align-items:start;">
+          <div>
+            <p style="font-size:.75rem;font-weight:700;color:#888;margin-bottom:.4rem;letter-spacing:.1em;text-transform:uppercase;">&lt;ul&gt; Lista viñetas</p>
+            <ul style="padding-left:1.4rem;line-height:2;font-size:.9rem;color:#334e5c;">
+              <li>HTML</li><li>CSS</li><li>JavaScript</li>
+            </ul>
+          </div>
+          <div>
+            <p style="font-size:.75rem;font-weight:700;color:#888;margin-bottom:.4rem;letter-spacing:.1em;text-transform:uppercase;">&lt;ol&gt; Lista numerada</p>
+            <ol style="padding-left:1.4rem;line-height:2;font-size:.9rem;color:#334e5c;">
+              <li>Aprender HTML</li><li>Aprender CSS</li><li>Crear proyectos</li>
+            </ol>
+          </div>
+          <div>
+            <p style="font-size:.75rem;font-weight:700;color:#888;margin-bottom:.4rem;letter-spacing:.1em;text-transform:uppercase;">&lt;table&gt; Tabla</p>
+            <table style="border-collapse:collapse;font-size:.82rem;width:100%;">
+              <thead><tr><th style="background:#0b6e8a;color:#fff;padding:.4rem .6rem;text-align:left;font-size:.72rem;">Alumno</th><th style="background:#0b6e8a;color:#fff;padding:.4rem .6rem;font-size:.72rem;">Nota</th></tr></thead>
+              <tbody>
+                <tr><td style="padding:.4rem .6rem;border-bottom:1px solid #e5e7eb;">Marco A.</td><td style="padding:.4rem .6rem;border-bottom:1px solid #e5e7eb;">10</td></tr>
+                <tr><td style="padding:.4rem .6rem;">Luis G.</td><td style="padding:.4rem .6rem;">9</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══ CAP 6 ═══ -->
+    <section class="chapter ch6" id="ch6">
+      <div class="chapter-header">
+        <span class="ch-num">06</span>
+        <div class="ch-icon">📝</div>
+        <div>
+          <div class="ch-title">Formularios</div>
+          <div class="ch-sub">Captura de datos del usuario con HTML5</div>
+        </div>
+      </div>
+      <div class="prose">
+        <p>Los formularios son la principal forma de <strong>recopilar información del usuario</strong>. HTML5 añadió nuevos tipos de inputs (<code>email</code>, <code>date</code>, <code>range</code>, <code>color</code>, etc.) con validación nativa integrada, sin necesidad de JavaScript.</p>
+      </div>
+
+      <div class="code-wrap">
+        <div class="code-header">
+          <div class="code-dots"><span class="d1"></span><span class="d2"></span><span class="d3"></span></div>
+          <span class="code-file">formulario.html</span>
+          <button class="code-copy" onclick="copyCode(this)">copiar</button>
+        </div>
+        <div class="code-body"><div class="code-line"><span class="code-line-content"><span class="tg">&lt;form</span> <span class="at">action</span><span class="op">=</span><span class="vl">"/enviar"</span> <span class="at">method</span><span class="op">=</span><span class="vl">"POST"</span><span class="tg">&gt;</span></span></div>
+<div class="code-line"><span class="code-line-content"></span></div>
+<div class="code-line"><span class="code-line-content">  <span class="cm2">&lt;!-- Texto libre --&gt;</span></span></div>
+<div class="code-line"><span class="code-line-content">  <span class="tg">&lt;label</span> <span class="at">for</span><span class="op">=</span><span class="vl">"nombre"</span><span class="tg">&gt;</span><span class="pl">Nombre completo:</span><span class="tg">&lt;/label&gt;</span></span></div>
+<div class="code-line"><span class="code-line-content">  <span class="tg">&lt;input</span> <span class="at">type</span><span class="op">=</span><span class="vl">"text"</span> <span class="at">id</span><span class="op">=</span><span class="vl">"nombre"</span> <span class="at">name</span><span class="op">=</span><span class="vl">"nombre"</span></span></div>
+<div class="code-line"><span class="code-line-content">         <span class="at">placeholder</span><span class="op">=</span><span class="vl">"Ej: Marco Antonio"</span> <span class="at">required</span><span class="tg">/&gt;</span></span></div>
+<div class="code-line"><span class="code-line-content"></span></div>
+<div class="code-line"><span class="code-line-content">  <span class="cm2">&lt;!-- Email con validación automática --&gt;</span></span></div>
+<div class="code-line"><span class="code-line-content">  <span class="tg">&lt;label</span> <span class="at">for</span><span class="op">=</span><span class="vl">"email"</span><span class="tg">&gt;</span><span class="pl">Correo electrónico:</span><span class="tg">&lt;/label&gt;</span></span></div>
+<div class="code-line"><span class="code-line-content">  <span class="tg">&lt;input</span> <span class="at">type</span><span class="op">=</span><span class="vl">"email"</span> <span class="at">id</span><span class="op">=</span><span class="vl">"email"</span> <span class="at">name</span><span class="op">=</span><span class="vl">"email"</span> <span class="at">required</span><span class="tg">/&gt;</span></span></div>
+<div class="code-line"><span class="code-line-content"></span></div>
+<div class="code-line"><span class="code-line-content">  <span class="cm2">&lt;!-- Selector de fecha (HTML5) --&gt;</span></span></div>
+<div class="code-line"><span class="code-line-content">  <span class="tg">&lt;label</span> <span class="at">for</span><span class="op">=</span><span class="vl">"fecha"</span><span class="tg">&gt;</span><span class="pl">Fecha de nacimiento:</span><span class="tg">&lt;/label&gt;</span></span></div>
+<div class="code-line"><span class="code-line-content">  <span class="tg">&lt;input</span> <span class="at">type</span><span class="op">=</span><span class="vl">"date"</span> <span class="at">id</span><span class="op">=</span><span class="vl">"fecha"</span> <span class="at">name</span><span class="op">=</span><span class="vl">"fecha"</span><span class="tg">/&gt;</span></span></div>
+<div class="code-line"><span class="code-line-content"></span></div>
+<div class="code-line"><span class="code-line-content">  <span class="cm2">&lt;!-- Selector desplegable --&gt;</span></span></div>
+<div class="code-line"><span class="code-line-content">  <span class="tg">&lt;label</span> <span class="at">for</span><span class="op">=</span><span class="vl">"grado"</span><span class="tg">&gt;</span><span class="pl">Semestre:</span><span class="tg">&lt;/label&gt;</span></span></div>
+<div class="code-line"><span class="code-line-content">  <span class="tg">&lt;select</span> <span class="at">id</span><span class="op">=</span><span class="vl">"grado"</span> <span class="at">name</span><span class="op">=</span><span class="vl">"grado"</span><span class="tg">&gt;</span></span></div>
+<div class="code-line"><span class="code-line-content">    <span class="tg">&lt;option</span> <span class="at">value</span><span class="op">=</span><span class="vl">"1"</span><span class="tg">&gt;</span><span class="pl">1° Semestre</span><span class="tg">&lt;/option&gt;</span></span></div>
+<div class="code-line"><span class="code-line-content">    <span class="tg">&lt;option</span> <span class="at">value</span><span class="op">=</span><span class="vl">"2"</span><span class="tg">&gt;</span><span class="pl">2° Semestre</span><span class="tg">&lt;/option&gt;</span></span></div>
+<div class="code-line"><span class="code-line-content">  <span class="tg">&lt;/select&gt;</span></span></div>
+<div class="code-line"><span class="code-line-content"></span></div>
+<div class="code-line"><span class="code-line-content">  <span class="cm2">&lt;!-- Área de texto grande --&gt;</span></span></div>
+<div class="code-line"><span class="code-line-content">  <span class="tg">&lt;label</span> <span class="at">for</span><span class="op">=</span><span class="vl">"msg"</span><span class="tg">&gt;</span><span class="pl">Mensaje:</span><span class="tg">&lt;/label&gt;</span></span></div>
+<div class="code-line"><span class="code-line-content">  <span class="tg">&lt;textarea</span> <span class="at">id</span><span class="op">=</span><span class="vl">"msg"</span> <span class="at">name</span><span class="op">=</span><span class="vl">"msg"</span> <span class="at">rows</span><span class="op">=</span><span class="vl">"4"</span><span class="tg">&gt;&lt;/textarea&gt;</span></span></div>
+<div class="code-line"><span class="code-line-content"></span></div>
+<div class="code-line"><span class="code-line-content">  <span class="tg">&lt;button</span> <span class="at">type</span><span class="op">=</span><span class="vl">"submit"</span><span class="tg">&gt;</span><span class="pl">Enviar formulario</span><span class="tg">&lt;/button&gt;</span></span></div>
+<div class="code-line"><span class="code-line-content"><span class="tg">&lt;/form&gt;</span></span></div></div>
+      </div>
+
+      <div class="preview-wrap">
+        <div class="preview-header"><span class="ph-dot"></span> Vista previa en navegador</div>
+        <div class="preview-body">
+          <div class="form-preview">
+            <label>Nombre completo:</label>
+            <input type="text" placeholder="Ej: Marco Antonio"/>
+            <label>Correo electrónico:</label>
+            <input type="email" placeholder="correo@ejemplo.com"/>
+            <label>Semestre:</label>
+            <select><option>1° Semestre</option><option>2° Semestre</option></select>
+            <label>Mensaje:</label>
+            <textarea rows="3" placeholder="Escribe aquí..."></textarea>
+            <button type="button">Enviar formulario</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══ CAP 7 ═══ -->
+    <section class="chapter ch7" id="ch7">
+      <div class="chapter-header">
+        <span class="ch-num">07</span>
+        <div class="ch-icon">🎬</div>
+        <div>
+          <div class="ch-title">Multimedia en HTML5</div>
+          <div class="ch-sub">Audio, video, canvas e iframes sin plugins</div>
+        </div>
+      </div>
+      <div class="prose">
+        <p>Una de las grandes novedades de HTML5 fue la capacidad de incluir <strong>audio y video nativamente</strong> sin requerir Flash u otros plugins. También introdujo el elemento <code>&lt;canvas&gt;</code> para gráficos 2D/3D mediante JavaScript.</p>
+      </div>
+
+      <div class="media-grid">
+        <div class="media-card">
+          <div class="mc-icon">🎵</div>
+          <div class="mc-tag">&lt;audio&gt;</div>
+          <div class="mc-desc">Reproduce archivos de audio (MP3, OGG, WAV) directamente en el navegador con controles nativos.</div>
+        </div>
+        <div class="media-card">
+          <div class="mc-icon">🎬</div>
+          <div class="mc-tag">&lt;video&gt;</div>
+          <div class="mc-desc">Integra videos (MP4, WebM, OGG) con reproductor nativo, controles y soporte para subtítulos.</div>
+        </div>
+        <div class="media-card">
+          <div class="mc-icon">🖼️</div>
+          <div class="mc-tag">&lt;canvas&gt;</div>
+          <div class="mc-desc">Superficie de dibujo 2D/3D controlada por JavaScript. Base de juegos, gráficos y visualizaciones.</div>
+        </div>
+        <div class="media-card">
+          <div class="mc-icon">🗺️</div>
+          <div class="mc-tag">&lt;iframe&gt;</div>
+          <div class="mc-desc">Incrusta contenido externo (Google Maps, YouTube, otros sitios) dentro de la página.</div>
+        </div>
+      </div>
+
+      <div class="code-wrap">
+        <div class="code-header">
+          <div class="code-dots"><span class="d1"></span><span class="d2"></span><span class="d3"></span></div>
+          <span class="code-file">multimedia.html</span>
+          <button class="code-copy" onclick="copyCode(this)">copiar</button>
+        </div>
+        <div class="code-body"><div class="code-line"><span class="code-line-content"><span class="cm2">&lt;!-- Audio nativo --&gt;</span></span></div>
+<div class="code-line"><span class="code-line-content"><span class="tg">&lt;audio</span> <span class="at">controls</span> <span class="at">loop</span><span class="tg">&gt;</span></span></div>
+<div class="code-line"><span class="code-line-content">  <span class="tg">&lt;source</span> <span class="at">src</span><span class="op">=</span><span class="vl">"musica.mp3"</span> <span class="at">type</span><span class="op">=</span><span class="vl">"audio/mpeg"</span><span class="tg">/&gt;</span></span></div>
+<div class="code-line"><span class="code-line-content">  <span class="pl">Tu navegador no soporta audio.</span></span></div>
+<div class="code-line"><span class="code-line-content"><span class="tg">&lt;/audio&gt;</span></span></div>
+<div class="code-line"><span class="code-line-content"></span></div>
+<div class="code-line"><span class="code-line-content"><span class="cm2">&lt;!-- Video nativo responsive --&gt;</span></span></div>
+<div class="code-line"><span class="code-line-content"><span class="tg">&lt;video</span> <span class="at">controls</span> <span class="at">width</span><span class="op">=</span><span class="vl">"100%"</span> <span class="at">poster</span><span class="op">=</span><span class="vl">"portada.jpg"</span><span class="tg">&gt;</span></span></div>
+<div class="code-line"><span class="code-line-content">  <span class="tg">&lt;source</span> <span class="at">src</span><span class="op">=</span><span class="vl">"pelicula.mp4"</span> <span class="at">type</span><span class="op">=</span><span class="vl">"video/mp4"</span><span class="tg">/&gt;</span></span></div>
+<div class="code-line"><span class="code-line-content">  <span class="tg">&lt;source</span> <span class="at">src</span><span class="op">=</span><span class="vl">"pelicula.webm"</span> <span class="at">type</span><span class="op">=</span><span class="vl">"video/webm"</span><span class="tg">/&gt;</span></span></div>
+<div class="code-line"><span class="code-line-content"><span class="tg">&lt;/video&gt;</span></span></div>
+<div class="code-line"><span class="code-line-content"></span></div>
+<div class="code-line"><span class="code-line-content"><span class="cm2">&lt;!-- Canvas con JavaScript --&gt;</span></span></div>
+<div class="code-line"><span class="code-line-content"><span class="tg">&lt;canvas</span> <span class="at">id</span><span class="op">=</span><span class="vl">"miCanvas"</span> <span class="at">width</span><span class="op">=</span><span class="vl">"400"</span> <span class="at">height</span><span class="op">=</span><span class="vl">"200"</span><span class="tg">&gt;&lt;/canvas&gt;</span></span></div>
+<div class="code-line"><span class="code-line-content"><span class="tg">&lt;script&gt;</span></span></div>
+<div class="code-line"><span class="code-line-content">  <span class="kw">const</span> <span class="pl">canvas</span> <span class="op">=</span> <span class="pl">document</span><span class="op">.</span><span class="fn">getElementById</span><span class="op">(</span><span class="st">"miCanvas"</span><span class="op">);</span></span></div>
+<div class="code-line"><span class="code-line-content">  <span class="kw">const</span> <span class="pl">ctx</span> <span class="op">=</span> <span class="pl">canvas</span><span class="op">.</span><span class="fn">getContext</span><span class="op">(</span><span class="st">"2d"</span><span class="op">);</span></span></div>
+<div class="code-line"><span class="code-line-content">  <span class="pl">ctx</span><span class="op">.</span><span class="pl">fillStyle</span> <span class="op">=</span> <span class="st">"#1a9cbf"</span><span class="op">;</span></span></div>
+<div class="code-line"><span class="code-line-content">  <span class="pl">ctx</span><span class="op">.</span><span class="fn">fillRect</span><span class="op">(</span><span class="nm">20</span><span class="op">,</span><span class="nm">20</span><span class="op">,</span><span class="nm">150</span><span class="op">,</span><span class="nm">80</span><span class="op">);</span> <span class="cm2">// x,y,ancho,alto</span></span></div>
+<div class="code-line"><span class="code-line-content"><span class="tg">&lt;/script&gt;</span></span></div>
+<div class="code-line"><span class="code-line-content"></span></div>
+<div class="code-line"><span class="code-line-content"><span class="cm2">&lt;!-- Incrustar mapa de Google --&gt;</span></span></div>
+<div class="code-line"><span class="code-line-content"><span class="tg">&lt;iframe</span></span></div>
+<div class="code-line"><span class="code-line-content">  <span class="at">src</span><span class="op">=</span><span class="vl">"https://maps.google.com/maps?q=Tuxtla+Gutierrez&output=embed"</span></span></div>
+<div class="code-line"><span class="code-line-content">  <span class="at">width</span><span class="op">=</span><span class="vl">"100%"</span> <span class="at">height</span><span class="op">=</span><span class="vl">"300"</span></span></div>
+<div class="code-line"><span class="code-line-content">  <span class="at">style</span><span class="op">=</span><span class="vl">"border:0"</span><span class="tg">&gt;</span></span></div>
+<div class="code-line"><span class="code-line-content"><span class="tg">&lt;/iframe&gt;</span></span></div></div>
+      </div>
+
+      <!-- Canvas live -->
+      <div class="preview-wrap">
+        <div class="preview-header"><span class="ph-dot"></span> Canvas en vivo — dibujado con JavaScript</div>
+        <div class="preview-body" style="display:flex;justify-content:center;">
+          <canvas id="demoCanvas" width="500" height="140" style="border-radius:8px;border:1px solid #e2eef3;max-width:100%;"></canvas>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══ CAP 8 ═══ -->
+    <section class="chapter ch8" id="ch8">
+      <div class="chapter-header">
+        <span class="ch-num">08</span>
+        <div class="ch-icon">🔗</div>
+        <div>
+          <div class="ch-title">Links, imágenes y más</div>
+          <div class="ch-sub">Hipervínculos, imágenes, íconos y buenas prácticas</div>
+        </div>
+      </div>
+      <div class="prose">
+        <p>Los hipervínculos son la esencia de la web —de ahí el nombre <em>HyperText</em>. El atributo <code>href</code> puede apuntar a URLs externas, páginas internas, archivos descargables, correos o secciones de la misma página usando anclas <code>#id</code>.</p>
+      </div>
+
+      <div class="code-wrap">
+        <div class="code-header">
+          <div class="code-dots"><span class="d1"></span><span class="d2"></span><span class="d3"></span></div>
+          <span class="code-file">links-imagenes.html</span>
+          <button class="code-copy" onclick="copyCode(this)">copiar</button>
+        </div>
+        <div class="code-body"><div class="code-line"><span class="code-line-content"><span class="cm2">&lt;!-- Links --&gt;</span></span></div>
+<div class="code-line"><span class="code-line-content"><span class="tg">&lt;a</span> <span class="at">href</span><span class="op">=</span><span class="vl">"https://google.com"</span> <span class="at">target</span><span class="op">=</span><span class="vl">"_blank"</span> <span class="at">rel</span><span class="op">=</span><span class="vl">"noopener"</span><span class="tg">&gt;</span><span class="pl">Sitio externo</span><span class="tg">&lt;/a&gt;</span></span></div>
+<div class="code-line"><span class="code-line-content"><span class="tg">&lt;a</span> <span class="at">href</span><span class="op">=</span><span class="vl">"pagina2.html"</span><span class="tg">&gt;</span><span class="pl">Página interna</span><span class="tg">&lt;/a&gt;</span></span></div>
+<div class="code-line"><span class="code-line-content"><span class="tg">&lt;a</span> <span class="at">href</span><span class="op">=</span><span class="vl">"#ch1"</span><span class="tg">&gt;</span><span class="pl">Saltar al capítulo 1</span><span class="tg">&lt;/a&gt;</span></span></div>
+<div class="code-line"><span class="code-line-content"><span class="tg">&lt;a</span> <span class="at">href</span><span class="op">=</span><span class="vl">"mailto:correo@ejemplo.com"</span><span class="tg">&gt;</span><span class="pl">Enviar correo</span><span class="tg">&lt;/a&gt;</span></span></div>
+<div class="code-line"><span class="code-line-content"><span class="tg">&lt;a</span> <span class="at">href</span><span class="op">=</span><span class="vl">"archivo.pdf"</span> <span class="at">download</span><span class="tg">&gt;</span><span class="pl">Descargar PDF</span><span class="tg">&lt;/a&gt;</span></span></div>
+<div class="code-line"><span class="code-line-content"></span></div>
+<div class="code-line"><span class="code-line-content"><span class="cm2">&lt;!-- Imagen con accesibilidad --&gt;</span></span></div>
+<div class="code-line"><span class="code-line-content"><span class="tg">&lt;img</span></span></div>
+<div class="code-line"><span class="code-line-content">  <span class="at">src</span><span class="op">=</span><span class="vl">"foto.jpg"</span></span></div>
+<div class="code-line"><span class="code-line-content">  <span class="at">alt</span><span class="op">=</span><span class="vl">"Descripción de la imagen para lectores de pantalla"</span></span></div>
+<div class="code-line"><span class="code-line-content">  <span class="at">width</span><span class="op">=</span><span class="vl">"600"</span></span></div>
+<div class="code-line"><span class="code-line-content">  <span class="at">height</span><span class="op">=</span><span class="vl">"400"</span></span></div>
+<div class="code-line"><span class="code-line-content">  <span class="at">loading</span><span class="op">=</span><span class="vl">"lazy"</span>   <span class="cm2">&lt;!-- carga diferida HTML5 --&gt;</span></span></div>
+<div class="code-line"><span class="code-line-content"><span class="tg">/&gt;</span></span></div>
+<div class="code-line"><span class="code-line-content"></span></div>
+<div class="code-line"><span class="code-line-content"><span class="cm2">&lt;!-- Figura con pie de foto --&gt;</span></span></div>
+<div class="code-line"><span class="code-line-content"><span class="tg">&lt;figure&gt;</span></span></div>
+<div class="code-line"><span class="code-line-content">  <span class="tg">&lt;img</span> <span class="at">src</span><span class="op">=</span><span class="vl">"grafico.png"</span> <span class="at">alt</span><span class="op">=</span><span class="vl">"Gráfico de datos"</span><span class="tg">/&gt;</span></span></div>
+<div class="code-line"><span class="code-line-content">  <span class="tg">&lt;figcaption&gt;</span><span class="pl">Fig. 1 – Estadísticas 2025</span><span class="tg">&lt;/figcaption&gt;</span></span></div>
+<div class="code-line"><span class="code-line-content"><span class="tg">&lt;/figure&gt;</span></span></div>
+<div class="code-line"><span class="code-line-content"></span></div>
+<div class="code-line"><span class="code-line-content"><span class="cm2">&lt;!-- Contenedor genérico (sin semántica) --&gt;</span></span></div>
+<div class="code-line"><span class="code-line-content"><span class="tg">&lt;div</span> <span class="at">class</span><span class="op">=</span><span class="vl">"contenedor"</span><span class="tg">&gt;</span></span></div>
+<div class="code-line"><span class="code-line-content">  <span class="tg">&lt;span</span> <span class="at">class</span><span class="op">=</span><span class="vl">"etiqueta"</span><span class="tg">&gt;</span><span class="pl">Texto inline</span><span class="tg">&lt;/span&gt;</span></span></div>
+<div class="code-line"><span class="code-line-content"><span class="tg">&lt;/div&gt;</span></span></div></div>
+      </div>
+
+      <div class="callout html">
+        <span class="callout-icon">🔖</span>
+        <div><strong>Regla de oro del &lt;img&gt;:</strong> Siempre incluye el atributo <code>alt</code> con una descripción significativa. Es obligatorio para accesibilidad (WCAG), mejora el SEO y muestra texto alternativo si la imagen no carga. Si la imagen es puramente decorativa, usa <code>alt=""</code>.</div>
+      </div>
+
+      <div class="callout tip">
+        <span class="callout-icon">🚀</span>
+        <div><strong>Siguiente paso:</strong> Con HTML aprendido, el siguiente paso es <strong>CSS3</strong> para dar estilo y <strong>JavaScript</strong> para la interactividad. Juntos, estos tres lenguajes forman el núcleo completo del desarrollo web frontend moderno.</div>
+      </div>
+    </section>
+
+  </div><!-- /content -->
+</main>
+
+<!-- ░░ FOOTER ░░ -->
+<footer>
+  <p><strong>Centro de Bachillerato Tecnológico Industrial y de Servicios 144</strong></p>
+  <p>
+    <span>Especialidad: <strong>Inteligencia Artificial</strong></span>
+    <span class="sep">|</span>
+    <span>Alumno: <strong>Marco Antonio Carrascosa</strong></span>
+  </p>
+  <p style="margin-top:.4rem;opacity:.4;font-size:.7rem;">Cultura Digital 2 — Portafolio de Evidencias — Tarea 03</p>
+</footer>
+
+<script>
+  // ── Canvas demo ─────────────────────────────────
+  (function() {
+    const c = document.getElementById('demoCanvas');
+    if (!c) return;
+    const ctx = c.getContext('2d');
+    const W = c.width, H = c.height;
+
+    // fondo degradado
+    const bg = ctx.createLinearGradient(0,0,W,0);
+    bg.addColorStop(0,'#0f1623'); bg.addColorStop(1,'#0e2d3a');
+    ctx.fillStyle = bg; ctx.fillRect(0,0,W,H);
+
+    // barras animadas
+    const bars = [
+      {x:40,  h:70, color:'#e44d26', label:'HTML'},
+      {x:120, h:55, color:'#1572b6', label:'CSS'},
+      {x:200, h:90, color:'#f7df1e', label:'JS'},
+      {x:280, h:65, color:'#8892bf', label:'PHP'},
+      {x:360, h:80, color:'#3178c6', label:'TS'},
+      {x:440, h:95, color:'#ffde57', label:'Python'},
+    ];
+    const barW = 44;
+    bars.forEach(b => {
+      // sombra
+      ctx.shadowColor = b.color; ctx.shadowBlur = 12;
+      // barra
+      const g = ctx.createLinearGradient(0, H-b.h-20, 0, H-20);
+      g.addColorStop(0, b.color); g.addColorStop(1, b.color + '66');
+      ctx.fillStyle = g;
+      ctx.beginPath();
+      ctx.roundRect(b.x, H - b.h - 20, barW, b.h, [4,4,0,0]);
+      ctx.fill();
+      ctx.shadowBlur = 0;
+      // label
+      ctx.fillStyle = 'rgba(255,255,255,0.6)';
+      ctx.font = 'bold 10px JetBrains Mono, monospace';
+      ctx.textAlign = 'center';
+      ctx.fillText(b.label, b.x + barW/2, H - 6);
+    });
+
+    // título
+    ctx.fillStyle = 'rgba(255,255,255,0.25)';
+    ctx.font = '11px DM Sans, sans-serif';
+    ctx.textAlign = 'left';
+    ctx.fillText('Popularidad de lenguajes web — canvas demo', 14, 18);
+  })();
+
+  // ── Scroll progress & active nav ───────────────
+  const chapters = document.querySelectorAll('.chapter');
+  const navLinks  = document.querySelectorAll('.nav-chapter');
+  const progFill  = document.getElementById('prog');
+  const pctLabel  = document.getElementById('pct');
+
+  window.addEventListener('scroll', () => {
+    // progress
+    const scrolled = window.scrollY;
+    const total = document.body.scrollHeight - window.innerHeight;
+    const pct = Math.round((scrolled / total) * 100);
+    if (progFill) { progFill.style.width = pct + '%'; }
+    if (pctLabel) { pctLabel.textContent = pct + '%'; }
+
+    // active chapter
+    let current = '';
+    chapters.forEach(ch => {
+      const top = ch.getBoundingClientRect().top;
+      if (top <= 120) current = ch.id;
+    });
+    navLinks.forEach(link => {
+      link.classList.toggle('active', link.getAttribute('href') === '#' + current);
+    });
+  });
+
+  // ── Copy code ───────────────────────────────────
+  function copyCode(btn) {
+    const block = btn.closest('.code-wrap').querySelector('.code-body');
+    const text = block.innerText;
+    navigator.clipboard.writeText(text).then(() => {
+      btn.textContent = '¡copiado!';
+      setTimeout(() => btn.textContent = 'copiar', 1800);
+    });
+  }
+</script>
+
+</body>
+</html>
